@@ -13,6 +13,10 @@
 !/dist/linux/*.deb
 !/dist/linux/*.tar.gz
 /dist/linux/_CPack_Packages/
+!/dist/macos/
+/dist/macos/*
+!/dist/macos/*.dmg
+/dist/macos/_CPack_Packages/
 
 # Local IDE/qmake files
 *.pro.user*

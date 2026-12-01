@@ -131,9 +131,10 @@ Usar un kit Qt MinGW x64 con su compilador MinGW correspondiente. El entorno act
 
 La configuración CMake instala la aplicación y despliega las bibliotecas y plugins Qt necesarios para CPack. Windows incluye además el runtime MinGW. Construir en el sistema destino de cada plataforma y comprobar el paquete en una máquina o VM limpia antes de distribuirlo.
 
-- [Distribución Linux y Windows](docs/DISTRIBUCION.md): dependencias, comandos CPack, contenido y pruebas de aceptación.
+- [Distribución Linux, Windows y macOS](docs/DISTRIBUCION.md): dependencias, comandos CPack, contenido y pruebas de aceptación.
 - Linux produce `.deb` y `.tar.gz` en `dist/linux/`.
 - Windows produce `.zip` en `dist/windows/`.
+- macOS produce `.dmg` con una aplicación `.app` autocontenida en `dist/macos/`.
 
 Los paquetes todavía requieren aceptación en un Windows limpio y pruebas con el Arduino y la impresora físicos. El paquete Linux declara CUPS como dependencia del `.deb`; la impresora y su driver se configuran en el sistema destino.
 

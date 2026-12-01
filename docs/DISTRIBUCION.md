@@ -6,6 +6,7 @@ CMake produce paquetes Release para una sola arquitectura por compilación:
 
 - Linux: Ubuntu 26.04.1 LTS x86_64 con KDE Plasma 6.6.7, el mismo entorno de este host; `.deb` y `.tar.gz` autocontenido para pruebas.
 - Windows: Windows 10/11 x64 con Qt 6.12.1 MinGW 64-bit y GCC 15.1; `.zip` con `windeployqt`, plugins de Qt y runtime MinGW junto al ejecutable.
+- macOS: `.dmg` con el bundle `.app` y frameworks/plugins de Qt desplegados. El paquete debe generarse nativamente para cada arquitectura (Apple Silicon o Intel); este checkout se prepara en Apple Silicon.
 
 El ZIP disponible se construyó con el kit Qt 6.12.1 MinGW 64-bit instalado en el equipo de desarrollo. La compatibilidad final debe comprobarse en una máquina Windows x64 limpia.
 
@@ -98,6 +99,12 @@ cpack --config build/windows-release/CPackConfig.cmake -B dist/windows -G ZIP
 ```
 
 El paquete generado está en `dist/windows/control-de-acceso-1.0.0-Windows-AMD64.zip`. Incluye el ejecutable, bibliotecas y plugins Qt desplegados con `windeployqt`, además de las DLL del runtime MinGW. Se verificó el contenido y que el ejecutable permanezca activo al arrancar desde el árbol desplegado de CPack. Falta probarlo en un Windows x64 limpio sin Qt. La compilación actual usa MinGW; si se requiere MSVC, hay que generar otro paquete usando el mismo compilador para Qt y la aplicación.
+
+## macOS
+
+El paquete macOS se genera como imagen `.dmg` que contiene `Control de Acceso.app`, con frameworks y plugins Qt desplegados dentro del bundle mediante `qt_generate_deploy_app_script()`. Compilar en un Mac usando el kit Qt macOS de la arquitectura destino; el binario de este entorno Apple Silicon es `arm64`. Los pasos están en [GENERAR_BINARIOS_MACOS.md](./GENERAR_BINARIOS_MACOS.md).
+
+El paquete está listo para pruebas y distribución interna. La distribución pública puede requerir firma Developer ID y notarización; no se configuran sin credenciales de firma. Probar el DMG en un Mac limpio, además de validar puerto serie e impresión física.
 
 ## Prueba de aceptación de cada paquete
 

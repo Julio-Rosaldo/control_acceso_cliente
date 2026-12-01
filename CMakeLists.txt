@@ -56,6 +56,17 @@ if(WIN32)
     target_sources(Control_de_Acceso PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/control_de_acceso.rc")
 endif()
 
+if(APPLE)
+    set_target_properties(Control_de_Acceso PROPERTIES
+        OUTPUT_NAME "Control de Acceso"
+        MACOSX_BUNDLE TRUE
+        MACOSX_BUNDLE_BUNDLE_NAME "Control de Acceso"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "mx.com.chapur.control-de-acceso"
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+    )
+endif()
+
 target_include_directories(Control_de_Acceso PRIVATE
     .
 )
@@ -88,6 +99,13 @@ if(UNIX AND NOT APPLE)
 endif()
 
 if(WIN32)
+    qt_generate_deploy_app_script(
+        TARGET Control_de_Acceso
+        OUTPUT_SCRIPT deploy_script
+        NO_UNSUPPORTED_PLATFORM_ERROR
+        NO_TRANSLATIONS
+    )
+elseif(APPLE)
     qt_generate_deploy_app_script(
         TARGET Control_de_Acceso
         OUTPUT_SCRIPT deploy_script
@@ -138,6 +156,10 @@ elseif(UNIX AND NOT APPLE)
     # Qt imprime en Linux mediante CUPS; instalar el servicio en destinos limpios.
     set(CPACK_DEBIAN_PACKAGE_DEPENDS "libc6, libstdc++6, libgcc-s1, libgl1, libx11-6, libxcb1, libxkbcommon0, cups")
     set(CPACK_DEBIAN_PACKAGE_SECTION "utils")
+elseif(APPLE)
+    set(CPACK_GENERATOR DragNDrop)
+    set(CPACK_DMG_VOLUME_NAME "Control de Acceso ${PROJECT_VERSION}")
+    set(CPACK_DMG_FORMAT UDZO)
 endif()
 
 include(CPack)
