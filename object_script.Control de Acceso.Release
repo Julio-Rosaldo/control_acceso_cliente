@@ -1,0 +1,13 @@
+release/codigobarras.o
+release/conexionserie.o
+release/configuracion.o
+release/ticket.o
+release/formaacerca.o
+release/formaopciones.o
+release/formaprincipal.o
+release/main.o
+release/qrc_Recursos.o
+release/moc_conexionserie.o
+release/moc_formaacerca.o
+release/moc_formaopciones.o
+release/moc_formaprincipal.o
