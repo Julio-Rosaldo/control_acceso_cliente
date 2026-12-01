@@ -87,7 +87,7 @@ El nombre `x86_64` refleja el host de compilación; ARM requiere otra compilaci�
 
 ## Windows
 
-El paquete Windows de este checkout se compila en x64 con Qt 6.12.1 MinGW 64-bit y GCC 15.1, kit instalado en este equipo. Asegurar que CMake, Ninja, el kit Qt y MinGW estén en `PATH`:
+El paquete Windows de este checkout se compila en x64 con Qt 6.12.1 MinGW 64-bit y GCC 15.1, kit instalado en este equipo. El procedimiento manual completo, los comandos PowerShell, la verificación del ZIP y los problemas frecuentes están en [GENERAR_BINARIOS_WINDOWS.md](./GENERAR_BINARIOS_WINDOWS.md). Asegurar que CMake, Ninja, el kit Qt y MinGW estén en `PATH`:
 
 ```powershell
 cmake -S . -B build/windows-release -G Ninja `
