@@ -1,4 +1,4 @@
-# Línea base operativa
+﻿# Línea base operativa
 
 ## Propósito y alcance
 
@@ -8,8 +8,8 @@ La línea base describe lo que hace el código, no garantiza que coincida con el
 
 ## Objetivo de plataforma
 
-- Matriz de distribución definida: Ubuntu 26.04.1 LTS x86_64 con KDE Plasma 6.6.7, igual a este host, y Windows 11 x64.
-- Qt 6.10.2 es la versión fijada para los dos destinos; en Windows usar el kit x64 MSVC 2022 para mantener una toolchain oficial y generar el ZIP en un host Windows nativo.
+- Matriz de distribución: Kubuntu 26.04 LTS x86_64 y Windows x64.
+- Linux se validó con Qt 6.10.2. El paquete Windows actual usa Qt 6.12.1 MinGW 64-bit y GCC 15.1; ambas plataformas se construyen en su propio sistema.
 - CMake ahora prepara paquetes Linux `.deb`/`.tar.gz` y Windows `.zip`, incluyendo el runtime y plugins de Qt detectados. Los paquetes requieren probarse en equipos destino limpios; cada plataforma se compila en su propio sistema.
 - La versión heredada se generó con Qt 5.14.2; usarla solo como referencia histórica.
 - El firmware Arduino no depende de Qt. Se mantiene como controlador del hardware y se actualiza en coordinación con el protocolo de la PC.
@@ -18,7 +18,7 @@ La línea base describe lo que hace el código, no garantiza que coincida con el
 
 | Componente | Responsabilidad observada |
 |---|---|
-| Aplicación Qt | UI, conexión serie, impresión de tickets y opciones. El código SQLite permanece como legacy fuera del ejecutable. |
+| Aplicación Qt | UI, conexión serie, impresión de tickets y opciones. El código SQLite legacy fue retirado del repositorio al no participar en el flujo activo. |
 | Arduino | RFID MFRC522, botón, sensor de papel, detector de bobina, buzzer y activación de pluma. |
 | Impresora térmica | Recibe el ticket desde la PC mediante el sistema de impresión nativo. |
 
@@ -88,9 +88,9 @@ Estos valores son los del fuente. Confirmar su intención con los tiempos reales
 1. Las instalaciones nuevas usan valores por defecto alineados con firmware: 9600 baudios, comandos `A1/B2/C3` y parámetros de papel equivalentes a Restaurar. Las preferencias antiguas guardadas no se sobrescriben.
 2. El selector de puerto acepta nombres enumerados por Qt y rutas manuales para emuladores PTY. La apertura comprueba el resultado del sistema y reporta el error.
 3. Arduino bloquea el ciclo mientras espera respuestas y sensores, y el timeout de papel no termina el ciclo. Comportamiento de seguridad ante cable desconectado o sensor averiado requiere validación física antes de cambiarlo.
-4. `BaseDatos::Conectar()` está comentado en el punto de entrada, y la validación de tarjeta en la UI Qt también está comentada. La base de datos no participa en el flujo RFID activo; el código SQLite legacy se conserva fuera del target de aplicación.
+4. La base de datos no participaba en el flujo RFID activo; los fuentes SQLite legacy se retiraron del árbol actual.
 5. La compilación y ejecución de Linux se comprobaron con Qt 6.10.2. Impresión nativa y hardware real siguen pendientes de validación.
-6. El flujo de empaquetado CMake/CPack genera `.deb` y `.tar.gz` en Linux. Windows tiene configurado el paquete `.zip`, pero debe compilarse y empaquetarse en un host Windows para que la etapa de despliegue ejecute `windeployqt`.
+6. El flujo de empaquetado CMake/CPack genera `.deb` y `.tar.gz` en Linux. Windows genera un paquete `.zip` con CMake/CPack y `windeployqt`; falta validarlo en un equipo limpio junto con el hardware.
 
 ## Verificaciones pendientes en sitio
 
@@ -109,5 +109,5 @@ Las instrucciones y comandos para generar y validar los paquetes están en [DIST
 
 - Aplicación y conexión: `main.cpp`, `formaprincipal.cpp`, `Componentes/conexionserie.cpp`, `Componentes/configuracion.cpp`, `Componentes/ticket.cpp`.
 - Controlador y lógica física: `Control_de_Acceso_MCU/Control_de_Acceso_MCU.ino`.
-- Proyecto de construcción heredado: `Control_de_Acceso.pro` y `Makefile`.
+- La construcción activa utiliza CMake/CPack; qmake y los artefactos generados antiguos se retiraron del árbol actual.
 

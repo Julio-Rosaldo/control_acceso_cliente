@@ -70,20 +70,6 @@ double ConexionSerie::Baudrate(){
 }
 
 
-// Esta funcion es util si no se utiliza el evento de datos recibidos
-QString ConexionSerie::LeerDatos(){
-    if (Serial.bytesAvailable())
-    {
-        QByteArray responseData = Serial.readAll();
-        const QString response = QString::fromUtf8(responseData);
-        return(response);
-    }
-    else{
-        return("No data");
-    }
-}
-
-
 bool ConexionSerie::EnviarDatos(int Comando){
     QByteArray DatosSalida;
     DatosSalida.append(static_cast<char>(Comando & 0xFF));
@@ -190,4 +176,3 @@ void ConexionSerie::ErrorConexion(QSerialPort::SerialPortError Error) {
     qDebug() << Error;
     Serial.clearError();
 }
-

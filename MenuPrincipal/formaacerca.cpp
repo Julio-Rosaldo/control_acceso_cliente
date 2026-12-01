@@ -1,4 +1,4 @@
-#include "formaacerca.h"
+﻿#include "formaacerca.h"
 #include <ui_formaacerca.h>
 #include <QPushButton>
 
@@ -27,7 +27,7 @@ FormaAcerca::FormaAcerca(QWidget *parent) :
     ui->LinkLabel->setTextInteractionFlags(Qt::TextBrowserInteraction);
     */
 
-    ui->TxtAutor->setText("Copyright © 2020 por Julio Cesar Rosaldo Pacheco.\n"
+    ui->TxtAutor->setText("Copyright © 2026 por Julio Cesar Rosaldo Pacheco.\n"
                           "Todos los derechos reservados.");
 
     ui->TxtContacto->setText("Contacto: <a href='mailto:julio.rosaldo@live.com.mx'>julio.rosaldo@live.com.mx</a>");

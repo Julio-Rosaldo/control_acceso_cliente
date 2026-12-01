@@ -1,13 +1,13 @@
-# Preparar paquetes de distribución
+﻿# Preparar paquetes de distribución
 
 ## Alcance actual
 
 CMake produce paquetes Release para una sola arquitectura por compilación:
 
 - Linux: Ubuntu 26.04.1 LTS x86_64 con KDE Plasma 6.6.7, el mismo entorno de este host; `.deb` y `.tar.gz` autocontenido para pruebas.
-- Windows: Windows 11 x64 con Qt 6.10.2 MSVC 2022 x64; `.zip` con `windeployqt` y el runtime de Qt junto al ejecutable.
+- Windows: Windows 10/11 x64 con Qt 6.12.1 MinGW 64-bit y GCC 15.1; `.zip` con `windeployqt`, plugins de Qt y runtime MinGW junto al ejecutable.
 
-Qt 6.10 lista Windows 11 x86_64 con MSVC 2022 como configuración soportada. La versión y la arquitectura quedan alineadas con el kit definido aquí; [matriz oficial de plataformas soportadas por Qt 6.10](https://doc.qt.io/qt-6.10/supported-platforms.html).
+El ZIP disponible se construyó con el kit Qt 6.12.1 MinGW 64-bit instalado en el equipo de desarrollo. La compatibilidad final debe comprobarse en una máquina Windows x64 limpia.
 
 Qt y los plugins detectados se despliegan con `qt_generate_deploy_app_script()`. En Linux, el lanzador `bin/Control_de_Acceso` añade el directorio `lib/` al loader path y ejecuta el binario real; conserva junto al paquete Qt, SerialPort, PrintSupport y el plugin de plataforma. Las imágenes de la interfaz ya están compiladas en los recursos de la aplicación. SQLite no se distribuye porque no forma parte del target activo.
 
@@ -16,6 +16,8 @@ El paquete no reemplaza el sistema operativo. Aún depende de componentes base d
 ## Linux
 
 Construir en Ubuntu 26.04.1 LTS x86_64 con KDE Plasma, Qt 6.10.2, CMake, Ninja y los paquetes de desarrollo Qt Core, Gui, Widgets, PrintSupport y SerialPort. Este es el mismo sistema objetivo que el host de desarrollo:
+
+Nota del entorno: la VM utilizada para la migración es Kubuntu 26.04 LTS, confirmado por el usuario. VirtualBox conserva para ella la etiqueta de tipo de invitado "Ubuntu 25.04"; ese metadato está desactualizado y no describe la versión instalada.
 
 ```sh
 cmake -S . -B build/linux-release -G Ninja \
@@ -33,31 +35,37 @@ sudo apt install ./control-de-acceso-1.0.0-Linux-x86_64.deb
 /opt/control-de-acceso/bin/Control_de_Acceso
 ```
 
+Los paquetes generados en la VM Linux no están incluidos en el checkout que llegó a Windows. Regenerar `.deb` y `.tar.gz` con estos comandos antes de la entrega final y conservar junto a ellos la salida de `dpkg-deb --info` y una prueba de instalación en un entorno limpio.
+
 Para probar solo el `.tar.gz`, extraerlo y ejecutar `opt/control-de-acceso/bin/Control_de_Acceso` dentro de la carpeta extraída. Para actualizarlo, reemplazar la carpeta completa por la del nuevo paquete.
 
 El nombre `x86_64` refleja el host de compilación; ARM requiere otra compilación nativa/cross-build probado. No construir en una distribución más nueva que el destino mínimo, porque el paquete podría requerir una glibc posterior.
 
 ## Windows
 
-Construir en un host Windows 11 x64 con Qt 6.10.2 para MSVC 2022 x64 y Visual Studio 2022 Build Tools. Abrir **Developer PowerShell for VS 2022** para que estén configurados el compilador y el Windows SDK; confirmar que CMake y Ninja estén disponibles:
+El paquete Windows de este checkout se compila en x64 con Qt 6.12.1 MinGW 64-bit y GCC 15.1, kit instalado en este equipo. Asegurar que CMake, Ninja, el kit Qt y MinGW estén en `PATH`:
 
 ```powershell
 cmake -S . -B build/windows-release -G Ninja `
   -DCMAKE_BUILD_TYPE=Release `
-  -DCMAKE_PREFIX_PATH="C:/Qt/6.10.2/msvc2022_64"
+  -DCMAKE_PREFIX_PATH="C:/Qt/6.12.1/mingw_64"
 cmake --build build/windows-release --parallel
-cpack --config build/windows-release/CPackConfig.cmake -B build/windows-release -G ZIP
+cpack --config build/windows-release/CPackConfig.cmake -B dist/windows -G ZIP
 ```
 
-El `.zip` contiene el `.exe`, bibliotecas y plugins de Qt. Para MSVC, instala el redistribuible oficial de Microsoft en los equipos destino; no copies DLL de runtime de Visual Studio desde el equipo de desarrollo. Más adelante puede envolverse el mismo árbol en un instalador Inno Setup o MSI, sin cambiar la compilación.
+El paquete generado está en `dist/windows/control-de-acceso-1.0.0-Windows-AMD64.zip`. Incluye el ejecutable, bibliotecas y plugins Qt desplegados con `windeployqt`, además de las DLL del runtime MinGW. Se verificó el contenido y que el ejecutable permanezca activo al arrancar desde el árbol desplegado de CPack. Falta probarlo en un Windows x64 limpio sin Qt. La compilación actual usa MinGW; si se requiere MSVC, hay que generar otro paquete usando el mismo compilador para Qt y la aplicación.
 
 ## Prueba de aceptación de cada paquete
 
-1. Instalar/extractar en una VM limpia que no tenga Qt ni el SDK.
+1. Instalar o extraer en una VM limpia que no tenga Qt ni el SDK.
 2. Arrancar la UI, abrir Opciones y confirmar que aparece el puerto sin configurar y los valores por defecto esperados.
 3. Confirmar que Inicio, Opciones, Acerca de y Salir funcionan.
 4. Conectar un emulador serie y verificar respuesta, fragmentación y timeout.
 5. Comprobar impresoras detectadas y una impresión de prueba con el driver del destino.
 6. Registrar por separado el resultado de Arduino, impresora física, distribución, arquitectura y versión del sistema.
 
-La compilación y creación de paquetes Linux se comprobaron en Ubuntu 26.04.1 x86_64 con Qt 6.10.2. El `.zip` Windows requiere ejecutar el flujo en Windows 11. Todavía no se ha podido validar ningún paquete en un destino limpio sin Qt ni hardware de impresión.
+La compilación Linux se comprobó en Kubuntu 26.04 LTS x86_64 con Qt 6.10.2. El ZIP Windows se genera con Qt 6.12.1 MinGW 64-bit. La validación final requiere arrancar el paquete en Windows sin Qt y hacer las pruebas del flujo con Arduino e impresora físicos.
+
+## Limpieza de componentes legacy
+
+Se retiraron del árbol actual el proyecto qmake/Qt 5, ejecutables y objetos antiguos, el instalador de 2020, el flujo SQLite y almacenamiento local, el generador de código de barras, la pestaña inactiva de registros y recursos sin referencias. El historial Git conserva los archivos anteriores. El firmware de `Control_de_Acceso_MCU` no se modificó.

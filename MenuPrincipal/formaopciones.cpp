@@ -11,9 +11,6 @@ FormaOpciones::FormaOpciones(QWidget *parent) :
     MainWindow = parent;
     ui->tabWidget->setCurrentIndex(0);
 
-    // Eliminar elementos sin utilizar
-    ui->tabWidget->removeTab(3);
-
     // Conexion de eventos
     connect(ui->BtnGuardarPuerto, SIGNAL (released()),this, SLOT (GuardarPuerto()));
     connect(ui->BtnRecargarPuertos, SIGNAL (released()),this, SLOT (CargarPuertosDisponibles()));
@@ -29,10 +26,6 @@ FormaOpciones::FormaOpciones(QWidget *parent) :
     connect(ui->BtnGuardarFolio, SIGNAL (released()),this, SLOT (GuardarFolio()));
     connect(ui->BtnRecargarFolio, SIGNAL (released()),this, SLOT (CargarFolio()));
 
-    connect(ui->BtnAgregarRegistro, SIGNAL (released()),this, SLOT (AgregarRegistro()));
-    connect(ui->TxtBuscarNombre, SIGNAL(textChanged(const QString &)), this, SLOT(ConsultarRegistros()));
-    connect(ui->TxtBuscarApellido, SIGNAL(textChanged(const QString &)), this, SLOT(ConsultarRegistros()));
-    connect(ui->BtnEliminarRegistro, SIGNAL (released()),this, SLOT (EliminarRegistro()));
 
     // Cargar caracteristicas del entorno
     ui->CbBaudrate->addItem("9600");
@@ -40,8 +33,6 @@ FormaOpciones::FormaOpciones(QWidget *parent) :
     ui->CbBaudrate->addItem("38400");
     ui->CbBaudrate->addItem("57600");
     ui->CbBaudrate->addItem("115200");
-    //ui->TxtUbicacion->setText(Almacenamiento::Ubicacion());
-    //ui->TxtUbicacion->setText(BaseDatos::Ubicacion());
 
     ui->CbResolucion->addItem("100");
     ui->CbResolucion->addItem("200");
@@ -242,102 +233,4 @@ void FormaOpciones::GuardarDisposicion(){
 void FormaOpciones::RestaurarDisposicion(){
     Configuracion::RestaurarDisposicion();
     CargarDisposicion();
-}
-
-// Configuracion de claves de acceso
-void FormaOpciones::AgregarRegistro(){
-    /*
-    //bool Resultado = Almacenamiento::AgregarDato(ui->TxtClave->text());
-    int Resultado = BaseDatos::AgregarRegistro(ui->TxtClave->text(), ui->TxtNombre->text(), ui->TxtApellido->text());
-
-    if(Resultado == 1)
-    {
-        ui->TxtClave->setText("");
-        ui->TxtNombre->setText("");
-        ui->TxtApellido->setText("");
-
-        ui->TxtResultado->setText("Registro exitoso");
-        ui->TxtResultado->setStyleSheet("color: black");
-    }
-    else if (Resultado == 2)
-    {
-        ui->TxtResultado->setText("El nombre no puede esta vacío");
-        ui->TxtResultado->setStyleSheet("color: crimson");
-    }
-    else if (Resultado == 3)
-    {
-        ui->TxtResultado->setText("El apellido no puede esta vacío");
-        ui->TxtResultado->setStyleSheet("color: crimson");
-    }
-    else if (Resultado == 4)
-    {
-        ui->TxtResultado->setText("El ID debe ser de 10 dígitos");
-        ui->TxtResultado->setStyleSheet("color: crimson");
-    }
-    else
-    {
-        ui->TxtResultado->setText("Registro erróneo");
-        ui->TxtResultado->setStyleSheet("color: crimson");
-    }
-    */
-}
-
-void FormaOpciones::ConsultarRegistros(){ // Funcion de visualizacion
-    /*
-    disconnect(ui->CbRegistros, SIGNAL (currentIndexChanged(int)),this, SLOT (CargarNombres(int)));
-
-    ui->CbRegistros->clear();
-    ui->TxtResultadoClave->setText("");
-
-    //QStringList ListaClaves = Almacenamiento::ObtenerListaDatos();
-    //QStringList ListaClaves = BaseDatos::ObtenerRegistros();
-    QStringList ListaClaves = BaseDatos::BuscarRegistros(ui->TxtBuscarNombre->text(), ui->TxtBuscarApellido->text());
-
-    for (int i = 0; i < ListaClaves.size(); i+=3)
-    {
-        ui->CbRegistros->addItem(ListaClaves.at(i+1) + " " + ListaClaves.at(i+2) + " - " + ListaClaves.at(i));
-    }
-
-    if (ListaClaves.size() > 0){
-        CargarNombres(0);
-        connect(ui->CbRegistros, SIGNAL (currentIndexChanged(int)),this, SLOT (CargarNombres(int)));
-    }
-    */
-}
-
-void FormaOpciones::CargarNombres(int){
-    ui->TxtResultadoClave->setText(ui->CbRegistros->currentText().remove(0, ui->CbRegistros->currentText().length() - 10));
-}
-
-void FormaOpciones::EliminarRegistro(){
-    /*
-    if (ui->CbRegistros->count() < 1)
-        return;
-
-    QMessageBox Pregunta(QMessageBox::Question, "Eliminar registro", "¿Esta seguro de que desea eliminar este registro?",
-                               QMessageBox::Yes | QMessageBox::No, MainWindow);
-    Pregunta.button(QMessageBox::Yes)->setText("Si");
-    Pregunta.button(QMessageBox::No)->setText("No");
-    Pregunta.setWindowIcon(QIcon(":/Recursos/access_control.png"));
-
-    if (Pregunta.exec() == QMessageBox::No)
-        return;
-
-    //bool Resultado = Almacenamiento::EliminarDato(ui->CbClaves->currentText());
-    bool Resultado = BaseDatos::EliminarRegistro(ui->TxtResultadoClave->text());
-
-    if(Resultado == true)
-    {
-        ui->CbRegistros->clear();
-        ui->TxtBuscarNombre->setText("");
-        ui->TxtBuscarApellido->setText("");
-        ui->TxtResultadoClave->setText("");
-        ui->TxtResultadoEliminacion->setText("Eliminación exitosa");
-        ui->TxtResultadoEliminacion->setStyleSheet("color: black");
-    }
-    else{
-        ui->TxtResultadoEliminacion->setText("Eliminación errónea");
-        ui->TxtResultadoEliminacion->setStyleSheet("color: crimson");
-    }
-    */
 }

@@ -148,15 +148,6 @@ void Ticket::Imprimir(bool Prueba){
     QPainter Painter(&Printer);
     int posY = 0;
 
-    /*
-    int AnchoLogo = 275 * ConstResolucion;
-    int AltoLogo = 100 * ConstResolucion;
-    int PosXLogo = floor( (AnchoDisp/2) - (AnchoLogo/2) );
-    QPixmap Imagen = QPixmap(":/Recursos/ticket.png");
-    Imagen = Imagen.scaled(AnchoLogo, AltoLogo, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-    Painter.drawPixmap(PosXLogo, posY, Imagen);
-    */
-
     Painter.setFont(Titulo);
     Painter.drawText(0, 65 * ConstResolucion, "ESTACIONAMIENTO"); //posX, posY
 
@@ -193,27 +184,6 @@ void Ticket::Imprimir(bool Prueba){
         posY += SaltoLinea * ConstResolucion;
     }
 
-    /*
-    // Generar secuencia del codigo de barras
-    QString DatosCodigoBarras = FormatearDatos(HoraSistema, Folio);
-    QString CodigoBarras;
-    //CodigoBarras = CodigoBarras::Codigo39(DatosCodigoBarras);
-    //CodigoBarras = CodigoBarras::Codigo128(DatosCodigoBarras, 'A');
-    CodigoBarras = CodigoBarras::Codigo128(Formato128C(DatosCodigoBarras), 'C');
-
-    // Dibujar codigo de barras
-    posY += 10 * ConstResolucion;
-    int posX = 7 * ConstResolucion;
-    for (int i = 0; i < CodigoBarras.length(); i++)
-    {
-        if (CodigoBarras.at(i) == "1"){
-            Painter.fillRect(QRect(posX, posY, 2 * ConstResolucion, 60 * ConstResolucion), QBrush(Qt::black));
-        }
-        posX += 2 * ConstResolucion;
-    }
-    posY += (SaltoLinea + 80) * ConstResolucion;
-    */
-
     // Dibujar punto final
     espacio = "";
     LargoLinea = 1;
@@ -231,11 +201,6 @@ void Ticket::Imprimir(bool Prueba){
 
     Painter.drawText(0, AltoDisp, espacio + "."); //posX, posY
 
-    /*
-    printer.newPage();
-    posY = 20;
-    painter.drawText(0, posY, espacio + Lineas.at(i)); //posX, posY
-    */
 }
 
 QString Ticket::FormatearFecha(QDate Date){
@@ -252,37 +217,4 @@ QString Ticket::FormatearHora(QTime Time){
     QString Hora = Time.toString("hh:mm AP");
     Hora.remove(8, 1);
     return Hora;
-}
-
-QString Ticket::FormatearDatos(QTime Time, unsigned int Folio){
-    QString Datos = Time.toString("hh:mm");
-    Datos.remove(2, 1);
-    Datos += QStringLiteral("%1").arg(Folio, 4, 10, QChar('0'));
-    return Datos;
-}
-
-QList<int> Ticket::Formato128C(QString Datos){
-    QList<int> DatosNumericos;
-    QString Numero;
-
-    for (int i=0; i<Datos.size(); i=i+2){
-        Numero = Datos.at(0+i);
-        Numero += Datos.at(1+i);
-        DatosNumericos.append(Numero.toInt());
-    }
-
-    QDate date = QDate::currentDate();
-    Numero = date.toString("dd");
-    DatosNumericos.append(Numero.toInt());
-
-    Numero = date.toString("MM");
-    DatosNumericos.append(Numero.toInt());
-
-    Numero = date.toString("yy");
-    DatosNumericos.append(Numero.toInt());
-
-    DatosNumericos.append(0);
-    DatosNumericos.append(0);
-
-    return DatosNumericos;
 }

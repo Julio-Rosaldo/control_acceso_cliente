@@ -1,4 +1,4 @@
-#include "formaprincipal.h"
+﻿#include "formaprincipal.h"
 #include <ui_formaprincipal.h>
 #include <QPushButton>
 #include <QToolBar>
@@ -8,51 +8,29 @@
 // Formato de fecha: https://doc.qt.io/qt-5/qdate.html#MonthNameType-enum
 // Formato de hora: https://doc.qt.io/qt-5/qtime.html#toString
 
-FormaPrincipal::FormaPrincipal(bool Estado, QWidget *parent)
+FormaPrincipal::FormaPrincipal(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::Principal)
 {
     ui->setupUi(this);
     this->setWindowIcon(QIcon(":/Recursos/access_control.png"));
-    ui->statusbar->setStyleSheet("background-color: LightSteelBlue");
+    ui->statusbar->setStyleSheet("background-color: LightSteelBlue; color: #202020;");
     ui->statusbar->addPermanentWidget(EtiquetaEstado, this->width());
-    //ui->Logo->setVisible(false);
-
-    // Reparar imagenes png
-    /*
-    QImage *image = new QImage();
-    image->load(":/Recursos/up-arrow.png");
-    image->save("E:/up-arrow.png");
-    */
-
-    QMessageBox Mensaje(QMessageBox::Critical, "¡Error en la base de datos!",
-                       "El archivo de la base de datos no se ha cargado correctamente, por lo que la aplicación no podrá reconocer las tarjetas de identificación",
-                       QMessageBox::Ok, this);
-    Mensaje.button(QMessageBox::Ok)->setText("Aceptar");
-
-    if (!Estado)
-        Mensaje.exec();
-
     // EJECUTAR ACCIONES DE INICIALIZACION
-    ui->stackedWidget->removeWidget(ui->page2);
     ui->stackedWidget->addWidget(m_FormaOpciones);
     ui->stackedWidget->addWidget(m_FormaAcerca);
     ui->stackedWidget->setCurrentIndex(0);
 
     // Conectar eventos
     connect(ui->BtnImprimir, SIGNAL (released()), this, SLOT (Imprimir())); // Boton imprimir
-    //connect(ui->TxtLectura, SIGNAL(textChanged(const QString &)), this, SLOT(ComprobarClave())); // Evento de cambio de texto
     connect(DateTimer, SIGNAL(timeout()), this, SLOT(ActualizarReloj())); // Temporizador fecha y hora
     connect(SerialTimer, SIGNAL(timeout()), this, SLOT(ComprobarConexion())); // Temporizador conexion serie
-    connect(FocusTimer, SIGNAL(timeout()), this, SLOT(EnfocarTexto())); // Temporizador conexion serie
-    connect(DeleteTimer, SIGNAL(timeout()), this, SLOT(BorrarResultado())); // Temporizador conexion serie
 
     PrepararMenuContextual();
     this->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(this, SIGNAL(customContextMenuRequested(const QPoint &)), this, SLOT(MenuContextual(const QPoint &))); // Menu contextual
 
     DateTimer->setTimerType(Qt::PreciseTimer);
-    //FocusTimer->start(5000);
     SerialTimer->start(4000);
     DateTimer->start(1000);
 
@@ -143,18 +121,14 @@ void FormaPrincipal::AbrirInicio(){
     testWindow->show();
     */
     ui->stackedWidget->setCurrentIndex(0);
-    //ui->TxtLectura->setFocus();
-    //FocusTimer->start(10000);
 }
 
 void FormaPrincipal::AbrirOpciones(){
     ui->stackedWidget->setCurrentIndex(1);
-    FocusTimer->stop();
 }
 
 void FormaPrincipal::AbrirAcerca(){
     ui->stackedWidget->setCurrentIndex(2);
-    FocusTimer->stop();
 }
 
 void FormaPrincipal::SalirForma(){
@@ -216,39 +190,6 @@ void FormaPrincipal::ActualizarReloj(){
     ui->TxtHora->setText(HoraForma());
 }
 
-void FormaPrincipal::EnfocarTexto(){
-    //ui->TxtLectura->setFocus();
-}
-
-
-void FormaPrincipal::ComprobarClave()
-{
-    /*
-    if(ui->TxtLectura->text().length() >= 10)
-    {
-        DeleteTimer->stop();
-        //bool Resultado = Almacenamiento::ComprobarDato(ui->TxtLectura->text());
-        bool Resultado = BaseDatos::ComprobarRegistro(ui->TxtLectura->text());
-
-        if (PuertoSerie.ComprobarConexion() == true)
-            PuertoSerie.EnviarDatos(Resultado);
-
-        if (Resultado)
-            ui->TxtResultado->setText("Acceso correcto");
-        else
-            ui->TxtResultado->setText("Acceso fallido");
-
-        ui->TxtLectura->setText("");
-        DeleteTimer->start(4000);
-    }
-    */
-}
-
-void FormaPrincipal::BorrarResultado(){
-    DeleteTimer->stop();
-    //ui->TxtResultado->setText("");
-}
-
 QString FormaPrincipal::FechaForma(){
     QDate date = QDate::currentDate();
     QString Fecha = date.toString("dddd dd");
@@ -267,5 +208,3 @@ QString FormaPrincipal::HoraForma(){
 
     return Hora;
 }
-
-

@@ -52,6 +52,7 @@
    <property name="styleSheet">
     <string notr="true">QWidget {
 background-color: LightSteelBlue;
+color: #202020;
 }
 </string>
    </property>
@@ -148,7 +149,7 @@ background-color: LightSteelBlue;
        <string notr="true">QLabel{
 	image: url(:/Recursos/RFID.png);
 	background-color: GhostWhite;
-	border: 1px solid gray; 
+	border: 1px solid gray;
 }</string>
       </property>
       <property name="frameShape">
@@ -178,7 +179,7 @@ background-color: LightSteelBlue;
       <property name="styleSheet">
        <string notr="true">QPushButton{
 background-color: gainsboro;
-border: 1px solid gray; 
+border: 1px solid gray;
 }
 
 QPushButton:hover {
@@ -190,7 +191,6 @@ border: 1px solid dodgerblue;
       </property>
      </widget>
     </widget>
-    <widget class="QWidget" name="page2"/>
    </widget>
    <widget class="QFrame" name="FrameHora">
     <property name="geometry">

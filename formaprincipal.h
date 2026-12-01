@@ -1,9 +1,8 @@
-#ifndef PRINCIPAL_H
+﻿#ifndef PRINCIPAL_H
 #define PRINCIPAL_H
 
 #include <QMainWindow>
 #include <QCloseEvent>
-#include <QMessageBox>
 #include <QMenu>
 #include <QTimer>
 #include <QLabel>
@@ -12,7 +11,6 @@
 #include "MenuPrincipal/formaacerca.h"
 
 #include "Componentes/conexionserie.h"
-//#include "Componentes/basedatos.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class Principal; }
@@ -23,7 +21,7 @@ class FormaPrincipal : public QMainWindow
     Q_OBJECT
 
 public:
-    FormaPrincipal(bool Estado, QWidget *parent = nullptr);
+    explicit FormaPrincipal(QWidget *parent = nullptr);
     ~FormaPrincipal();
 
 private:
@@ -44,8 +42,6 @@ private:
     // Temporizadores
     QTimer *SerialTimer = new QTimer(this);
     QTimer *DateTimer = new QTimer(this);
-    QTimer *FocusTimer = new QTimer(this);
-    QTimer *DeleteTimer = new QTimer(this);
 
     // Conexion
     ConexionSerie PuertoSerie;
@@ -58,7 +54,7 @@ private:
 
 // MANEJADOR DE EVENTOS (PASO 1)
 private slots:
-    void resizeEvent(QResizeEvent*);    
+    void resizeEvent(QResizeEvent*);
     void closeEvent(QCloseEvent *event);
     void MenuContextual(const QPoint &);
 
@@ -79,10 +75,5 @@ private slots:
 
     // Hora y fecha
     void ActualizarReloj(); // Timer
-
-    // Identificacion
-    void EnfocarTexto(); // Timer
-    void ComprobarClave();
-    void BorrarResultado(); // Timer
 };
 #endif // PRINCIPAL_H

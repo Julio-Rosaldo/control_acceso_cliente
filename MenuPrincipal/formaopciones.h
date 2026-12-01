@@ -9,8 +9,6 @@
 #include <QMessageBox>
 
 #include "Componentes/configuracion.h"
-//#include "Componentes/almacenamiento.h"
-//#include "Componentes/basedatos.h"
 
 
 namespace Ui {
@@ -51,10 +49,6 @@ private slots:
     void GuardarFolio();
     void CargarFolio();
 
-    void AgregarRegistro();
-    void ConsultarRegistros();
-    void CargarNombres(int index);
-    void EliminarRegistro();
 };
 
 #endif // FORMAOPCIONES_H

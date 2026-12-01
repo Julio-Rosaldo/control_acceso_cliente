@@ -24,7 +24,6 @@ public:
     QString NombrePuerto();
     double Baudrate();
 
-    QString LeerDatos();
     bool EnviarDatos(int Comando);
 
 private:

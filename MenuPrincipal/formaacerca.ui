@@ -16,6 +16,7 @@
   <property name="styleSheet">
    <string notr="true">QWidget {
 background-color: White;
+color: #202020;
 }</string>
   </property>
   <widget class="QTabWidget" name="tabWidget">

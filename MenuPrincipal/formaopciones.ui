@@ -1,175 +1,176 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>FormaOpciones</class>
- <widget class="QWidget" name="FormaOpciones">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>1024</width>
-    <height>450</height>
-   </rect>
-  </property>
-  <property name="windowTitle">
-   <string>Form</string>
-  </property>
-  <property name="styleSheet">
-   <string notr="true">QWidget {
+  <class>FormaOpciones</class>
+  <widget class="QWidget" name="FormaOpciones">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1024</width>
+        <height>450</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>Form</string>
+    </property>
+    <property name="styleSheet">
+      <string notr="true">QWidget {
 background-color: White;
+color: #202020;
 }</string>
-  </property>
-  <widget class="QTabWidget" name="tabWidget">
-   <property name="enabled">
-    <bool>true</bool>
-   </property>
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1024</width>
-     <height>450</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <family>Lucida Bright</family>
-     <pointsize>16</pointsize>
-     <weight>75</weight>
-     <bold>true</bold>
-    </font>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QTabWidget::pane { 
+    </property>
+    <widget class="QTabWidget" name="tabWidget">
+      <property name="enabled">
+        <bool>true</bool>
+      </property>
+      <property name="geometry">
+        <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>1024</width>
+          <height>450</height>
+        </rect>
+      </property>
+      <property name="font">
+        <font>
+          <family>Lucida Bright</family>
+          <pointsize>16</pointsize>
+          <weight>75</weight>
+          <bold>true</bold>
+        </font>
+      </property>
+      <property name="styleSheet">
+        <string notr="true">QTabWidget::pane {
 border-top: 1px solid gray;
 }
 
 QTabBar::tab {
 background-color: gainsboro;
-border: 1px solid gray; 
+border: 1px solid gray;
 padding: 5px 10px;
 margin-bottom: -1px;
-} 
+}
 
-QTabBar::tab:selected { 
+QTabBar::tab:selected {
 background: white;
 }</string>
-   </property>
-   <property name="tabPosition">
-    <enum>QTabWidget::North</enum>
-   </property>
-   <property name="currentIndex">
-    <number>2</number>
-   </property>
-   <property name="movable">
-    <bool>false</bool>
-   </property>
-   <widget class="QWidget" name="tab1">
-    <property name="styleSheet">
-     <string notr="true"/>
-    </property>
-    <attribute name="title">
-     <string>Conexión</string>
-    </attribute>
-    <widget class="QLabel" name="label_2">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>20</y>
-       <width>300</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>16</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true"/>
-     </property>
-     <property name="text">
-      <string>Puerto de comunicación</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_3">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>50</y>
-       <width>120</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Actual:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_4">
-     <property name="geometry">
-      <rect>
-       <x>160</x>
-       <y>50</y>
-       <width>120</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Disponibles:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtPuerto">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>80</y>
-       <width>120</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>&quot;puerto&quot;</string>
-     </property>
-    </widget>
-    <widget class="QComboBox" name="CbPuertos">
-     <property name="geometry">
-      <rect>
-       <x>160</x>
-       <y>80</y>
-       <width>120</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QComboBox {
+      </property>
+      <property name="tabPosition">
+        <enum>QTabWidget::North</enum>
+      </property>
+      <property name="currentIndex">
+        <number>2</number>
+      </property>
+      <property name="movable">
+        <bool>false</bool>
+      </property>
+      <widget class="QWidget" name="tab1">
+        <property name="styleSheet">
+          <string notr="true" />
+        </property>
+        <attribute name="title">
+          <string>Conexión</string>
+        </attribute>
+        <widget class="QLabel" name="label_2">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>20</y>
+              <width>300</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>16</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true" />
+          </property>
+          <property name="text">
+            <string>Puerto de comunicación</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_3">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>50</y>
+              <width>120</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Actual:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_4">
+          <property name="geometry">
+            <rect>
+              <x>160</x>
+              <y>50</y>
+              <width>120</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Disponibles:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtPuerto">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>80</y>
+              <width>120</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>"puerto"</string>
+          </property>
+        </widget>
+        <widget class="QComboBox" name="CbPuertos">
+          <property name="geometry">
+            <rect>
+              <x>160</x>
+              <y>80</y>
+              <width>120</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QComboBox {
 background-color:  gainsboro;
 border: 1px solid gray;
 padding-left: 3px;
@@ -195,272 +196,272 @@ border-image:  url(:/Recursos/down-arrow.png);
 QComboBox::down-arrow:on { /* shift the arrow when popup is open */
 border-image:  url(:/Recursos/up-arrow.png);
 }</string>
-     </property>
-     <property name="frame">
-      <bool>false</bool>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="BtnGuardarPuerto">
-     <property name="geometry">
-      <rect>
-       <x>160</x>
-       <y>110</y>
-       <width>120</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton{
+          </property>
+          <property name="frame">
+            <bool>false</bool>
+          </property>
+        </widget>
+        <widget class="QPushButton" name="BtnGuardarPuerto">
+          <property name="geometry">
+            <rect>
+              <x>160</x>
+              <y>110</y>
+              <width>120</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QPushButton{
 background-color: gainsboro;
-border: 1px solid gray; 
+border: 1px solid gray;
 }
 
 QPushButton:hover {
 border: 1px solid dodgerblue;
 }</string>
-     </property>
-     <property name="text">
-      <string>Guardar</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_6">
-     <property name="geometry">
-      <rect>
-       <x>370</x>
-       <y>20</y>
-       <width>300</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>16</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Bytes de comunicación</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_7">
-     <property name="geometry">
-      <rect>
-       <x>370</x>
-       <y>80</y>
-       <width>240</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Inicio de conexión:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_8">
-     <property name="geometry">
-      <rect>
-       <x>370</x>
-       <y>110</y>
-       <width>240</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Impresión de ticket:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtCmdInicio">
-     <property name="geometry">
-      <rect>
-       <x>620</x>
-       <y>80</y>
-       <width>100</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Rx</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtCmdImprimir">
-     <property name="geometry">
-      <rect>
-       <x>620</x>
-       <y>110</y>
-       <width>100</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Tx</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_11">
-     <property name="geometry">
-      <rect>
-       <x>620</x>
-       <y>50</y>
-       <width>100</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Actual:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_12">
-     <property name="geometry">
-      <rect>
-       <x>730</x>
-       <y>50</y>
-       <width>100</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Nuevo:</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="BtnGuardarCmd">
-     <property name="geometry">
-      <rect>
-       <x>730</x>
-       <y>170</y>
-       <width>100</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton{
+          </property>
+          <property name="text">
+            <string>Guardar</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_6">
+          <property name="geometry">
+            <rect>
+              <x>370</x>
+              <y>20</y>
+              <width>300</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>16</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>Bytes de comunicación</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_7">
+          <property name="geometry">
+            <rect>
+              <x>370</x>
+              <y>80</y>
+              <width>240</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Inicio de conexión:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_8">
+          <property name="geometry">
+            <rect>
+              <x>370</x>
+              <y>110</y>
+              <width>240</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Impresión de ticket:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtCmdInicio">
+          <property name="geometry">
+            <rect>
+              <x>620</x>
+              <y>80</y>
+              <width>100</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>Rx</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtCmdImprimir">
+          <property name="geometry">
+            <rect>
+              <x>620</x>
+              <y>110</y>
+              <width>100</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>Tx</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_11">
+          <property name="geometry">
+            <rect>
+              <x>620</x>
+              <y>50</y>
+              <width>100</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Actual:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_12">
+          <property name="geometry">
+            <rect>
+              <x>730</x>
+              <y>50</y>
+              <width>100</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Nuevo:</string>
+          </property>
+        </widget>
+        <widget class="QPushButton" name="BtnGuardarCmd">
+          <property name="geometry">
+            <rect>
+              <x>730</x>
+              <y>170</y>
+              <width>100</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QPushButton{
 background-color: gainsboro;
-border: 1px solid gray; 
+border: 1px solid gray;
 }
 
 QPushButton:hover {
 border: 1px solid dodgerblue;
 }</string>
-     </property>
-     <property name="text">
-      <string>Guardar</string>
-     </property>
-    </widget>
-    <widget class="QSpinBox" name="SbCmdImprimir">
-     <property name="geometry">
-      <rect>
-       <x>730</x>
-       <y>110</y>
-       <width>100</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="maximum">
-      <number>255</number>
-     </property>
-     <property name="displayIntegerBase">
-      <number>16</number>
-     </property>
-    </widget>
-    <widget class="QSpinBox" name="SbCmdInicio">
-     <property name="geometry">
-      <rect>
-       <x>730</x>
-       <y>80</y>
-       <width>100</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true"/>
-     </property>
-     <property name="maximum">
-      <number>255</number>
-     </property>
-     <property name="displayIntegerBase">
-      <number>16</number>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="BtnRecargarPuertos">
-     <property name="geometry">
-      <rect>
-       <x>280</x>
-       <y>80</y>
-       <width>24</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton{
+          </property>
+          <property name="text">
+            <string>Guardar</string>
+          </property>
+        </widget>
+        <widget class="QSpinBox" name="SbCmdImprimir">
+          <property name="geometry">
+            <rect>
+              <x>730</x>
+              <y>110</y>
+              <width>100</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="maximum">
+            <number>255</number>
+          </property>
+          <property name="displayIntegerBase">
+            <number>16</number>
+          </property>
+        </widget>
+        <widget class="QSpinBox" name="SbCmdInicio">
+          <property name="geometry">
+            <rect>
+              <x>730</x>
+              <y>80</y>
+              <width>100</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true" />
+          </property>
+          <property name="maximum">
+            <number>255</number>
+          </property>
+          <property name="displayIntegerBase">
+            <number>16</number>
+          </property>
+        </widget>
+        <widget class="QPushButton" name="BtnRecargarPuertos">
+          <property name="geometry">
+            <rect>
+              <x>280</x>
+              <y>80</y>
+              <width>24</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QPushButton{
 background-color: gainsboro;
-border: 1px solid gray; 
+border: 1px solid gray;
 image: url(:/Recursos/refresh.png);
 padding: 3px;
 }
@@ -468,108 +469,108 @@ padding: 3px;
 QPushButton:hover {
 border: 1px solid dodgerblue;
 }</string>
-     </property>
-     <property name="text">
-      <string/>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_25">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>160</y>
-       <width>260</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>16</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Baudrate</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_26">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>190</y>
-       <width>100</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Actual:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtBaudrate">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>220</y>
-       <width>100</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>&quot;baudrate&quot;</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_27">
-     <property name="geometry">
-      <rect>
-       <x>140</x>
-       <y>190</y>
-       <width>120</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Opciones:</string>
-     </property>
-    </widget>
-    <widget class="QComboBox" name="CbBaudrate">
-     <property name="geometry">
-      <rect>
-       <x>140</x>
-       <y>220</y>
-       <width>120</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QComboBox {
+          </property>
+          <property name="text">
+            <string />
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_25">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>160</y>
+              <width>260</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>16</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>Baudrate</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_26">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>190</y>
+              <width>100</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Actual:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtBaudrate">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>220</y>
+              <width>100</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>"baudrate"</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_27">
+          <property name="geometry">
+            <rect>
+              <x>140</x>
+              <y>190</y>
+              <width>120</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Opciones:</string>
+          </property>
+        </widget>
+        <widget class="QComboBox" name="CbBaudrate">
+          <property name="geometry">
+            <rect>
+              <x>140</x>
+              <y>220</y>
+              <width>120</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QComboBox {
 background-color:  gainsboro;
 border: 1px solid gray;
 padding-left: 3px;
@@ -595,951 +596,951 @@ border-image:  url(:/Recursos/down-arrow.png);
 QComboBox::down-arrow:on { /* shift the arrow when popup is open */
 border-image:  url(:/Recursos/up-arrow.png);
 }</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="BtnGuardarBaudrate">
-     <property name="geometry">
-      <rect>
-       <x>140</x>
-       <y>250</y>
-       <width>120</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton{
+          </property>
+        </widget>
+        <widget class="QPushButton" name="BtnGuardarBaudrate">
+          <property name="geometry">
+            <rect>
+              <x>140</x>
+              <y>250</y>
+              <width>120</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QPushButton{
 background-color: gainsboro;
-border: 1px solid gray; 
+border: 1px solid gray;
 }
 
 QPushButton:hover {
 border: 1px solid dodgerblue;
 }</string>
-     </property>
-     <property name="text">
-      <string>Guardar</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="LbError">
-     <property name="geometry">
-      <rect>
-       <x>370</x>
-       <y>140</y>
-       <width>240</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Confirmacion de impresion:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtCmdConfirmacion">
-     <property name="geometry">
-      <rect>
-       <x>620</x>
-       <y>140</y>
-       <width>100</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Tx</string>
-     </property>
-    </widget>
-    <widget class="QSpinBox" name="SbCmdConfirmacion">
-     <property name="geometry">
-      <rect>
-       <x>730</x>
-       <y>140</y>
-       <width>100</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="maximum">
-      <number>255</number>
-     </property>
-     <property name="displayIntegerBase">
-      <number>16</number>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="BtnRestaurarCmd">
-     <property name="geometry">
-      <rect>
-       <x>730</x>
-       <y>205</y>
-       <width>100</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton{
+          </property>
+          <property name="text">
+            <string>Guardar</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="LbError">
+          <property name="geometry">
+            <rect>
+              <x>370</x>
+              <y>140</y>
+              <width>240</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Confirmacion de impresion:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtCmdConfirmacion">
+          <property name="geometry">
+            <rect>
+              <x>620</x>
+              <y>140</y>
+              <width>100</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>Tx</string>
+          </property>
+        </widget>
+        <widget class="QSpinBox" name="SbCmdConfirmacion">
+          <property name="geometry">
+            <rect>
+              <x>730</x>
+              <y>140</y>
+              <width>100</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="maximum">
+            <number>255</number>
+          </property>
+          <property name="displayIntegerBase">
+            <number>16</number>
+          </property>
+        </widget>
+        <widget class="QPushButton" name="BtnRestaurarCmd">
+          <property name="geometry">
+            <rect>
+              <x>730</x>
+              <y>205</y>
+              <width>100</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QPushButton{
 background-color: gainsboro;
-border: 1px solid gray; 
+border: 1px solid gray;
 }
 
 QPushButton:hover {
 border: 1px solid dodgerblue;
 }</string>
-     </property>
-     <property name="text">
-      <string>Restaurar</string>
-     </property>
-    </widget>
-   </widget>
-   <widget class="QWidget" name="tab2">
-    <attribute name="title">
-     <string>Impresión</string>
-    </attribute>
-    <widget class="QLabel" name="label_5">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>20</y>
-       <width>320</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>16</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Tamaño del ticket</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_9">
-     <property name="geometry">
-      <rect>
-       <x>400</x>
-       <y>20</y>
-       <width>320</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>16</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Márgenes del ticket</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_10">
-     <property name="geometry">
-      <rect>
-       <x>180</x>
-       <y>50</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Actual:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_13">
-     <property name="geometry">
-      <rect>
-       <x>260</x>
-       <y>50</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Nuevo:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_14">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>80</y>
-       <width>140</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Largo (mm)</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_15">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>110</y>
-       <width>140</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Ancho (mm)</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_16">
-     <property name="geometry">
-      <rect>
-       <x>400</x>
-       <y>80</y>
-       <width>140</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Superior (mm)</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_17">
-     <property name="geometry">
-      <rect>
-       <x>400</x>
-       <y>110</y>
-       <width>140</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Inferior (mm)</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_18">
-     <property name="geometry">
-      <rect>
-       <x>400</x>
-       <y>140</y>
-       <width>140</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Izquierdo (mm)</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_19">
-     <property name="geometry">
-      <rect>
-       <x>400</x>
-       <y>170</y>
-       <width>140</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Derecho (mm)</string>
-     </property>
-    </widget>
-    <widget class="QSpinBox" name="SbLargoPag">
-     <property name="geometry">
-      <rect>
-       <x>260</x>
-       <y>80</y>
-       <width>80</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="toolTip">
-      <string/>
-     </property>
-     <property name="frame">
-      <bool>true</bool>
-     </property>
-     <property name="showGroupSeparator" stdset="0">
-      <bool>false</bool>
-     </property>
-     <property name="minimum">
-      <number>60</number>
-     </property>
-     <property name="maximum">
-      <number>400</number>
-     </property>
-     <property name="value">
-      <number>160</number>
-     </property>
-     <property name="displayIntegerBase">
-      <number>10</number>
-     </property>
-    </widget>
-    <widget class="QSpinBox" name="SbAnchoPag">
-     <property name="geometry">
-      <rect>
-       <x>260</x>
-       <y>110</y>
-       <width>80</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="toolTip">
-      <string/>
-     </property>
-     <property name="minimum">
-      <number>58</number>
-     </property>
-     <property name="maximum">
-      <number>120</number>
-     </property>
-     <property name="value">
-      <number>80</number>
-     </property>
-     <property name="displayIntegerBase">
-      <number>10</number>
-     </property>
-    </widget>
-    <widget class="QSpinBox" name="SbSuperior">
-     <property name="geometry">
-      <rect>
-       <x>640</x>
-       <y>80</y>
-       <width>80</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="minimum">
-      <number>0</number>
-     </property>
-     <property name="maximum">
-      <number>20</number>
-     </property>
-     <property name="value">
-      <number>4</number>
-     </property>
-     <property name="displayIntegerBase">
-      <number>10</number>
-     </property>
-    </widget>
-    <widget class="QSpinBox" name="SbInferior">
-     <property name="geometry">
-      <rect>
-       <x>640</x>
-       <y>110</y>
-       <width>80</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="minimum">
-      <number>0</number>
-     </property>
-     <property name="maximum">
-      <number>20</number>
-     </property>
-     <property name="value">
-      <number>4</number>
-     </property>
-     <property name="displayIntegerBase">
-      <number>10</number>
-     </property>
-    </widget>
-    <widget class="QSpinBox" name="SbIzquierdo">
-     <property name="geometry">
-      <rect>
-       <x>640</x>
-       <y>140</y>
-       <width>80</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="minimum">
-      <number>0</number>
-     </property>
-     <property name="maximum">
-      <number>8</number>
-     </property>
-     <property name="displayIntegerBase">
-      <number>10</number>
-     </property>
-    </widget>
-    <widget class="QSpinBox" name="SbDerecho">
-     <property name="geometry">
-      <rect>
-       <x>640</x>
-       <y>170</y>
-       <width>80</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-     </property>
-     <property name="minimum">
-      <number>0</number>
-     </property>
-     <property name="maximum">
-      <number>8</number>
-     </property>
-     <property name="displayIntegerBase">
-      <number>10</number>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtLargoPag">
-     <property name="geometry">
-      <rect>
-       <x>180</x>
-       <y>80</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>00</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtAnchoPag">
-     <property name="geometry">
-      <rect>
-       <x>180</x>
-       <y>110</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>00</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtSuperior">
-     <property name="geometry">
-      <rect>
-       <x>560</x>
-       <y>80</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>00</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtInferior">
-     <property name="geometry">
-      <rect>
-       <x>560</x>
-       <y>110</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>00</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtIzquierdo">
-     <property name="geometry">
-      <rect>
-       <x>560</x>
-       <y>140</y>
-       <width>70</width>
-       <height>20</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>00</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtDerecho">
-     <property name="geometry">
-      <rect>
-       <x>560</x>
-       <y>170</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>00</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_20">
-     <property name="geometry">
-      <rect>
-       <x>640</x>
-       <y>50</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Nuevo:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_21">
-     <property name="geometry">
-      <rect>
-       <x>560</x>
-       <y>50</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Actual:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="Imagen">
-     <property name="geometry">
-      <rect>
-       <x>770</x>
-       <y>30</y>
-       <width>200</width>
-       <height>250</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QLabel{
+          </property>
+          <property name="text">
+            <string>Restaurar</string>
+          </property>
+        </widget>
+      </widget>
+      <widget class="QWidget" name="tab2">
+        <attribute name="title">
+          <string>Impresión</string>
+        </attribute>
+        <widget class="QLabel" name="label_5">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>20</y>
+              <width>320</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>16</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>Tamaño del ticket</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_9">
+          <property name="geometry">
+            <rect>
+              <x>400</x>
+              <y>20</y>
+              <width>320</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>16</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>Márgenes del ticket</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_10">
+          <property name="geometry">
+            <rect>
+              <x>180</x>
+              <y>50</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Actual:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_13">
+          <property name="geometry">
+            <rect>
+              <x>260</x>
+              <y>50</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Nuevo:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_14">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>80</y>
+              <width>140</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Largo (mm)</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_15">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>110</y>
+              <width>140</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Ancho (mm)</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_16">
+          <property name="geometry">
+            <rect>
+              <x>400</x>
+              <y>80</y>
+              <width>140</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Superior (mm)</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_17">
+          <property name="geometry">
+            <rect>
+              <x>400</x>
+              <y>110</y>
+              <width>140</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Inferior (mm)</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_18">
+          <property name="geometry">
+            <rect>
+              <x>400</x>
+              <y>140</y>
+              <width>140</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Izquierdo (mm)</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_19">
+          <property name="geometry">
+            <rect>
+              <x>400</x>
+              <y>170</y>
+              <width>140</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Derecho (mm)</string>
+          </property>
+        </widget>
+        <widget class="QSpinBox" name="SbLargoPag">
+          <property name="geometry">
+            <rect>
+              <x>260</x>
+              <y>80</y>
+              <width>80</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="toolTip">
+            <string />
+          </property>
+          <property name="frame">
+            <bool>true</bool>
+          </property>
+          <property name="showGroupSeparator" stdset="0">
+            <bool>false</bool>
+          </property>
+          <property name="minimum">
+            <number>60</number>
+          </property>
+          <property name="maximum">
+            <number>400</number>
+          </property>
+          <property name="value">
+            <number>160</number>
+          </property>
+          <property name="displayIntegerBase">
+            <number>10</number>
+          </property>
+        </widget>
+        <widget class="QSpinBox" name="SbAnchoPag">
+          <property name="geometry">
+            <rect>
+              <x>260</x>
+              <y>110</y>
+              <width>80</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="toolTip">
+            <string />
+          </property>
+          <property name="minimum">
+            <number>58</number>
+          </property>
+          <property name="maximum">
+            <number>120</number>
+          </property>
+          <property name="value">
+            <number>80</number>
+          </property>
+          <property name="displayIntegerBase">
+            <number>10</number>
+          </property>
+        </widget>
+        <widget class="QSpinBox" name="SbSuperior">
+          <property name="geometry">
+            <rect>
+              <x>640</x>
+              <y>80</y>
+              <width>80</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="minimum">
+            <number>0</number>
+          </property>
+          <property name="maximum">
+            <number>20</number>
+          </property>
+          <property name="value">
+            <number>4</number>
+          </property>
+          <property name="displayIntegerBase">
+            <number>10</number>
+          </property>
+        </widget>
+        <widget class="QSpinBox" name="SbInferior">
+          <property name="geometry">
+            <rect>
+              <x>640</x>
+              <y>110</y>
+              <width>80</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="minimum">
+            <number>0</number>
+          </property>
+          <property name="maximum">
+            <number>20</number>
+          </property>
+          <property name="value">
+            <number>4</number>
+          </property>
+          <property name="displayIntegerBase">
+            <number>10</number>
+          </property>
+        </widget>
+        <widget class="QSpinBox" name="SbIzquierdo">
+          <property name="geometry">
+            <rect>
+              <x>640</x>
+              <y>140</y>
+              <width>80</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="minimum">
+            <number>0</number>
+          </property>
+          <property name="maximum">
+            <number>8</number>
+          </property>
+          <property name="displayIntegerBase">
+            <number>10</number>
+          </property>
+        </widget>
+        <widget class="QSpinBox" name="SbDerecho">
+          <property name="geometry">
+            <rect>
+              <x>640</x>
+              <y>170</y>
+              <width>80</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="alignment">
+            <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+          </property>
+          <property name="minimum">
+            <number>0</number>
+          </property>
+          <property name="maximum">
+            <number>8</number>
+          </property>
+          <property name="displayIntegerBase">
+            <number>10</number>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtLargoPag">
+          <property name="geometry">
+            <rect>
+              <x>180</x>
+              <y>80</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>00</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtAnchoPag">
+          <property name="geometry">
+            <rect>
+              <x>180</x>
+              <y>110</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>00</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtSuperior">
+          <property name="geometry">
+            <rect>
+              <x>560</x>
+              <y>80</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>00</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtInferior">
+          <property name="geometry">
+            <rect>
+              <x>560</x>
+              <y>110</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>00</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtIzquierdo">
+          <property name="geometry">
+            <rect>
+              <x>560</x>
+              <y>140</y>
+              <width>70</width>
+              <height>20</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>00</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtDerecho">
+          <property name="geometry">
+            <rect>
+              <x>560</x>
+              <y>170</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>00</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_20">
+          <property name="geometry">
+            <rect>
+              <x>640</x>
+              <y>50</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Nuevo:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_21">
+          <property name="geometry">
+            <rect>
+              <x>560</x>
+              <y>50</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Actual:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="Imagen">
+          <property name="geometry">
+            <rect>
+              <x>770</x>
+              <y>30</y>
+              <width>200</width>
+              <height>250</height>
+            </rect>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QLabel{
 	image: url(:/Recursos/margenes.png);
 }</string>
-     </property>
-     <property name="text">
-      <string/>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="BtnGuardarPagina">
-     <property name="geometry">
-      <rect>
-       <x>440</x>
-       <y>240</y>
-       <width>120</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton{
+          </property>
+          <property name="text">
+            <string />
+          </property>
+        </widget>
+        <widget class="QPushButton" name="BtnGuardarPagina">
+          <property name="geometry">
+            <rect>
+              <x>440</x>
+              <y>240</y>
+              <width>120</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QPushButton{
 background-color: gainsboro;
-border: 1px solid gray; 
+border: 1px solid gray;
 }
 
 QPushButton:hover {
 border: 1px solid dodgerblue;
 }</string>
-     </property>
-     <property name="text">
-      <string>Guardar</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_22">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>250</y>
-       <width>140</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="toolTip">
-      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-     </property>
-     <property name="whatsThis">
-      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-     </property>
-     <property name="text">
-      <string>Ancho del titulo</string>
-     </property>
-    </widget>
-    <widget class="QSpinBox" name="SbAnchoTitulo">
-     <property name="geometry">
-      <rect>
-       <x>260</x>
-       <y>250</y>
-       <width>80</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="minimum">
-      <number>50</number>
-     </property>
-     <property name="maximum">
-      <number>120</number>
-     </property>
-     <property name="value">
-      <number>100</number>
-     </property>
-     <property name="displayIntegerBase">
-      <number>10</number>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtAnchoTitulo">
-     <property name="geometry">
-      <rect>
-       <x>180</x>
-       <y>250</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>00</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="BtnRestaurarPagina">
-     <property name="geometry">
-      <rect>
-       <x>570</x>
-       <y>240</y>
-       <width>120</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton{
+          </property>
+          <property name="text">
+            <string>Guardar</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_22">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>250</y>
+              <width>140</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+          <property name="whatsThis">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+          <property name="text">
+            <string>Ancho del titulo</string>
+          </property>
+        </widget>
+        <widget class="QSpinBox" name="SbAnchoTitulo">
+          <property name="geometry">
+            <rect>
+              <x>260</x>
+              <y>250</y>
+              <width>80</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="minimum">
+            <number>50</number>
+          </property>
+          <property name="maximum">
+            <number>120</number>
+          </property>
+          <property name="value">
+            <number>100</number>
+          </property>
+          <property name="displayIntegerBase">
+            <number>10</number>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtAnchoTitulo">
+          <property name="geometry">
+            <rect>
+              <x>180</x>
+              <y>250</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>00</string>
+          </property>
+        </widget>
+        <widget class="QPushButton" name="BtnRestaurarPagina">
+          <property name="geometry">
+            <rect>
+              <x>570</x>
+              <y>240</y>
+              <width>120</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QPushButton{
 background-color: gainsboro;
-border: 1px solid gray; 
+border: 1px solid gray;
 }
 
 QPushButton:hover {
 border: 1px solid dodgerblue;
 }</string>
-     </property>
-     <property name="text">
-      <string>Restaurar</string>
-     </property>
-    </widget>
-    <widget class="QCheckBox" name="CkMargen">
-     <property name="geometry">
-      <rect>
-       <x>400</x>
-       <y>200</y>
-       <width>280</width>
-       <height>23</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <pointsize>12</pointsize>
-       <weight>50</weight>
-       <bold>false</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>¿Impresora con margen propio?:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtMargen">
-     <property name="geometry">
-      <rect>
-       <x>690</x>
-       <y>200</y>
-       <width>40</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>No</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_28">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>160</y>
-       <width>320</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>16</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Calidad de impresion</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_30">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>220</y>
-       <width>140</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="toolTip">
-      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-     </property>
-     <property name="whatsThis">
-      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-     </property>
-     <property name="text">
-      <string>Resolución (dpi)</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtResolucion">
-     <property name="geometry">
-      <rect>
-       <x>180</x>
-       <y>220</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>00</string>
-     </property>
-    </widget>
-    <widget class="QComboBox" name="CbResolucion">
-     <property name="geometry">
-      <rect>
-       <x>260</x>
-       <y>220</y>
-       <width>80</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QComboBox {
+          </property>
+          <property name="text">
+            <string>Restaurar</string>
+          </property>
+        </widget>
+        <widget class="QCheckBox" name="CkMargen">
+          <property name="geometry">
+            <rect>
+              <x>400</x>
+              <y>200</y>
+              <width>280</width>
+              <height>23</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <pointsize>12</pointsize>
+              <weight>50</weight>
+              <bold>false</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>¿Impresora con margen propio?:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtMargen">
+          <property name="geometry">
+            <rect>
+              <x>690</x>
+              <y>200</y>
+              <width>40</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>No</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_28">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>160</y>
+              <width>320</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>16</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>Calidad de impresion</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_30">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>220</y>
+              <width>140</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+          <property name="whatsThis">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+          <property name="text">
+            <string>Resolución (dpi)</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtResolucion">
+          <property name="geometry">
+            <rect>
+              <x>180</x>
+              <y>220</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>00</string>
+          </property>
+        </widget>
+        <widget class="QComboBox" name="CbResolucion">
+          <property name="geometry">
+            <rect>
+              <x>260</x>
+              <y>220</y>
+              <width>80</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QComboBox {
 background-color:  gainsboro;
 border: 1px solid gray;
 padding-left: 3px;
@@ -1565,241 +1566,241 @@ border-image:  url(:/Recursos/down-arrow.png);
 QComboBox::down-arrow:on { /* shift the arrow when popup is open */
 border-image:  url(:/Recursos/up-arrow.png);
 }</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_31">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>280</y>
-       <width>140</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="toolTip">
-      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-     </property>
-     <property name="whatsThis">
-      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-     </property>
-     <property name="text">
-      <string>Ancho del texto</string>
-     </property>
-    </widget>
-    <widget class="QSpinBox" name="SbAnchoTexto">
-     <property name="geometry">
-      <rect>
-       <x>260</x>
-       <y>280</y>
-       <width>80</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="minimum">
-      <number>50</number>
-     </property>
-     <property name="maximum">
-      <number>120</number>
-     </property>
-     <property name="value">
-      <number>100</number>
-     </property>
-     <property name="displayIntegerBase">
-      <number>10</number>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtAnchoTexto">
-     <property name="geometry">
-      <rect>
-       <x>180</x>
-       <y>280</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>00</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_32">
-     <property name="geometry">
-      <rect>
-       <x>180</x>
-       <y>190</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Actual:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_33">
-     <property name="geometry">
-      <rect>
-       <x>260</x>
-       <y>190</y>
-       <width>70</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Nuevo:</string>
-     </property>
-    </widget>
-   </widget>
-   <widget class="QWidget" name="tab">
-    <attribute name="title">
-     <string>Folio</string>
-    </attribute>
-    <widget class="QLabel" name="TxtFolioActual">
-     <property name="geometry">
-      <rect>
-       <x>160</x>
-       <y>60</y>
-       <width>300</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">border: 1px solid gray; </string>
-     </property>
-     <property name="frameShape">
-      <enum>QFrame::StyledPanel</enum>
-     </property>
-     <property name="text">
-      <string>0</string>
-     </property>
-    </widget>
-    <widget class="QLineEdit" name="TxtNuevoFolio">
-     <property name="geometry">
-      <rect>
-       <x>160</x>
-       <y>90</y>
-       <width>300</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QLineEdit{
-border: 1px solid gray; 
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_31">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>280</y>
+              <width>140</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+          <property name="whatsThis">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+          <property name="text">
+            <string>Ancho del texto</string>
+          </property>
+        </widget>
+        <widget class="QSpinBox" name="SbAnchoTexto">
+          <property name="geometry">
+            <rect>
+              <x>260</x>
+              <y>280</y>
+              <width>80</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="minimum">
+            <number>50</number>
+          </property>
+          <property name="maximum">
+            <number>120</number>
+          </property>
+          <property name="value">
+            <number>100</number>
+          </property>
+          <property name="displayIntegerBase">
+            <number>10</number>
+          </property>
+        </widget>
+        <widget class="QLabel" name="TxtAnchoTexto">
+          <property name="geometry">
+            <rect>
+              <x>180</x>
+              <y>280</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>00</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_32">
+          <property name="geometry">
+            <rect>
+              <x>180</x>
+              <y>190</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Actual:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_33">
+          <property name="geometry">
+            <rect>
+              <x>260</x>
+              <y>190</y>
+              <width>70</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="text">
+            <string>Nuevo:</string>
+          </property>
+        </widget>
+      </widget>
+      <widget class="QWidget" name="tab">
+        <attribute name="title">
+          <string>Folio</string>
+        </attribute>
+        <widget class="QLabel" name="TxtFolioActual">
+          <property name="geometry">
+            <rect>
+              <x>160</x>
+              <y>60</y>
+              <width>300</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">border: 1px solid gray; </string>
+          </property>
+          <property name="frameShape">
+            <enum>QFrame::StyledPanel</enum>
+          </property>
+          <property name="text">
+            <string>0</string>
+          </property>
+        </widget>
+        <widget class="QLineEdit" name="TxtNuevoFolio">
+          <property name="geometry">
+            <rect>
+              <x>160</x>
+              <y>90</y>
+              <width>300</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QLineEdit{
+border: 1px solid gray;
 }</string>
-     </property>
-     <property name="placeholderText">
-      <string>Ingresar nuevo folio</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_56">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>20</y>
-       <width>320</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>16</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Modificar número de folio</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="BtnGuardarFolio">
-     <property name="geometry">
-      <rect>
-       <x>260</x>
-       <y>120</y>
-       <width>100</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton{
+          </property>
+          <property name="placeholderText">
+            <string>Ingresar nuevo folio</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_56">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>20</y>
+              <width>320</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>16</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>Modificar número de folio</string>
+          </property>
+        </widget>
+        <widget class="QPushButton" name="BtnGuardarFolio">
+          <property name="geometry">
+            <rect>
+              <x>260</x>
+              <y>120</y>
+              <width>100</width>
+              <height>30</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+            </font>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QPushButton{
 background-color: gainsboro;
-border: 1px solid gray; 
+border: 1px solid gray;
 }
 
 QPushButton:hover {
 border: 1px solid dodgerblue;
 }</string>
-     </property>
-     <property name="text">
-      <string>Guardar</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="BtnRecargarFolio">
-     <property name="geometry">
-      <rect>
-       <x>460</x>
-       <y>60</y>
-       <width>24</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton{
+          </property>
+          <property name="text">
+            <string>Guardar</string>
+          </property>
+        </widget>
+        <widget class="QPushButton" name="BtnRecargarFolio">
+          <property name="geometry">
+            <rect>
+              <x>460</x>
+              <y>60</y>
+              <width>24</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="styleSheet">
+            <string notr="true">QPushButton{
 background-color: gainsboro;
-border: 1px solid gray; 
+border: 1px solid gray;
 image: url(:/Recursos/refresh.png);
 padding: 3px;
 }
@@ -1807,454 +1808,56 @@ padding: 3px;
 QPushButton:hover {
 border: 1px solid dodgerblue;
 }</string>
-     </property>
-     <property name="text">
-      <string/>
-     </property>
+          </property>
+          <property name="text">
+            <string />
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_57">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>60</y>
+              <width>120</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>50</weight>
+              <bold>false</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>Folio actual:</string>
+          </property>
+        </widget>
+        <widget class="QLabel" name="label_58">
+          <property name="geometry">
+            <rect>
+              <x>30</x>
+              <y>90</y>
+              <width>120</width>
+              <height>24</height>
+            </rect>
+          </property>
+          <property name="font">
+            <font>
+              <family>Lucida Bright</family>
+              <pointsize>12</pointsize>
+              <weight>50</weight>
+              <bold>false</bold>
+            </font>
+          </property>
+          <property name="text">
+            <string>Cambiar folio:</string>
+          </property>
+        </widget>
+      </widget>
     </widget>
-    <widget class="QLabel" name="label_57">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>60</y>
-       <width>120</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>50</weight>
-       <bold>false</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Folio actual:</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_58">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>90</y>
-       <width>120</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>50</weight>
-       <bold>false</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Cambiar folio:</string>
-     </property>
-    </widget>
-   </widget>
-   <widget class="QWidget" name="tab3">
-    <attribute name="title">
-     <string>Registros</string>
-    </attribute>
-    <widget class="QLabel" name="label_24">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>300</y>
-       <width>260</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true"/>
-     </property>
-     <property name="text">
-      <string>Direccion de la base de datos:</string>
-     </property>
-    </widget>
-    <widget class="QComboBox" name="CbRegistros">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>210</y>
-       <width>590</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QComboBox {
-background-color:  gainsboro;
-border: 1px solid gray;
-padding-left: 3px;
-selection-background-color: dodgerblue;
-}
-
-QComboBox:hover {
-border: 1px solid dodgerblue;
-}
-
-QComboBox:on { /* shift the text when the popup opens */
-}
-
-QComboBox::drop-down {
-border: 0px;
-padding-right: 3px;
-}
-
-QComboBox::down-arrow {
-border-image:  url(:/Recursos/down-arrow.png);
-}
-
-QComboBox::down-arrow:on { /* shift the arrow when popup is open */
-border-image:  url(:/Recursos/up-arrow.png);
-}</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="BtnAgregarRegistro">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>90</y>
-       <width>150</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton{
-background-color: gainsboro;
-border: 1px solid gray; 
-}
-
-QPushButton:hover {
-border: 1px solid dodgerblue;
-}</string>
-     </property>
-     <property name="text">
-      <string>Agregar</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtResultado">
-     <property name="geometry">
-      <rect>
-       <x>200</x>
-       <y>90</y>
-       <width>400</width>
-       <height>25</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string/>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignBottom|Qt::AlignLeading|Qt::AlignLeft</set>
-     </property>
-    </widget>
-    <widget class="QLineEdit" name="TxtClave">
-     <property name="geometry">
-      <rect>
-       <x>470</x>
-       <y>60</y>
-       <width>150</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QLineEdit{
-border: 1px solid gray; 
-}</string>
-     </property>
-     <property name="placeholderText">
-      <string>Ingresar ID</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="BtnEliminarRegistro">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>240</y>
-       <width>150</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QPushButton{
-background-color: gainsboro;
-border: 1px solid gray; 
-}
-
-QPushButton:hover {
-border: 1px solid dodgerblue;
-}</string>
-     </property>
-     <property name="text">
-      <string>Eliminar</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_23">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>20</y>
-       <width>400</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>16</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Agregar registro</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtUbicacion">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>330</y>
-       <width>500</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true"/>
-     </property>
-     <property name="text">
-      <string>&quot;ubicacion&quot;</string>
-     </property>
-    </widget>
-    <widget class="QLineEdit" name="TxtNombre">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>60</y>
-       <width>200</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QLineEdit{
-border: 1px solid gray; 
-}</string>
-     </property>
-     <property name="placeholderText">
-      <string>Ingresar Nombre(s)</string>
-     </property>
-    </widget>
-    <widget class="QLineEdit" name="TxtApellido">
-     <property name="geometry">
-      <rect>
-       <x>250</x>
-       <y>60</y>
-       <width>200</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QLineEdit{
-border: 1px solid gray; 
-}</string>
-     </property>
-     <property name="placeholderText">
-      <string>Ingresar Apellido(s)</string>
-     </property>
-    </widget>
-    <widget class="QLineEdit" name="TxtResultadoClave">
-     <property name="enabled">
-      <bool>true</bool>
-     </property>
-     <property name="geometry">
-      <rect>
-       <x>470</x>
-       <y>180</y>
-       <width>150</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QLineEdit{
-border: 1px solid gray; 
-color: black;
-}</string>
-     </property>
-     <property name="readOnly">
-      <bool>true</bool>
-     </property>
-     <property name="placeholderText">
-      <string>ID</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="TxtResultadoEliminacion">
-     <property name="geometry">
-      <rect>
-       <x>200</x>
-       <y>240</y>
-       <width>400</width>
-       <height>25</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string/>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignBottom|Qt::AlignLeading|Qt::AlignLeft</set>
-     </property>
-    </widget>
-    <widget class="QLineEdit" name="TxtBuscarApellido">
-     <property name="geometry">
-      <rect>
-       <x>250</x>
-       <y>180</y>
-       <width>200</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QLineEdit{
-border: 1px solid gray; 
-}</string>
-     </property>
-     <property name="placeholderText">
-      <string>Buscar Apellidos(s)</string>
-     </property>
-    </widget>
-    <widget class="QLineEdit" name="TxtBuscarNombre">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>180</y>
-       <width>200</width>
-       <height>24</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>12</pointsize>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QLineEdit{
-border: 1px solid gray; 
-}</string>
-     </property>
-     <property name="placeholderText">
-      <string>Buscar Nombre(s)</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_29">
-     <property name="geometry">
-      <rect>
-       <x>30</x>
-       <y>140</y>
-       <width>400</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <family>Lucida Bright</family>
-       <pointsize>16</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Buscar y eliminar registros</string>
-     </property>
-    </widget>
-   </widget>
   </widget>
- </widget>
- <resources/>
- <connections/>
+  <resources />
+  <connections />
 </ui>

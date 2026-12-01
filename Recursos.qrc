@@ -1,9 +1,8 @@
-<RCC>
+﻿<RCC>
     <qresource prefix="/">
         <file>Recursos/chapur.png</file>
-        <file>Recursos/access_control.ico</file>
-        <file>Recursos/margenes.png</file>
         <file>Recursos/access_control.png</file>
+        <file>Recursos/margenes.png</file>
         <file>Recursos/exit.png</file>
         <file>Recursos/info.png</file>
         <file>Recursos/main.png</file>
@@ -12,10 +11,6 @@
         <file>Recursos/down-arrow.png</file>
         <file>Recursos/up-arrow.png</file>
         <file>Recursos/refresh.png</file>
-        <file>Recursos/refresh.svg</file>
-        <file>Recursos/go-down.svg</file>
-        <file>Recursos/go-up.svg</file>
-        <file>Recursos/ticket.png</file>
         <file>Recursos/lgpl-3.0.txt</file>
     </qresource>
 </RCC>

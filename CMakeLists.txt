@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.21)
+﻿cmake_minimum_required(VERSION 3.21)
 
 project(Control_de_Acceso VERSION 1.0.0 LANGUAGES CXX)
 
@@ -26,8 +26,6 @@ find_package(Qt6 6.10 REQUIRED COMPONENTS
 )
 
 qt_add_executable(Control_de_Acceso
-    Componentes/codigobarras.cpp
-    Componentes/codigobarras.h
     Componentes/conexionserie.cpp
     Componentes/conexionserie.h
     Componentes/configuracion.cpp
@@ -46,6 +44,17 @@ qt_add_executable(Control_de_Acceso
     main.cpp
     Recursos.qrc
 )
+
+if(WIN32)
+    enable_language(RC)
+    set(CONTROL_DE_ACCESO_ICON "${PROJECT_SOURCE_DIR}/Recursos/access_control.ico")
+    configure_file(
+        windows/control_de_acceso.rc.in
+        "${CMAKE_CURRENT_BINARY_DIR}/control_de_acceso.rc"
+        @ONLY
+    )
+    target_sources(Control_de_Acceso PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/control_de_acceso.rc")
+endif()
 
 target_include_directories(Control_de_Acceso PRIVATE
     .
@@ -78,18 +87,38 @@ if(UNIX AND NOT APPLE)
     )
 endif()
 
-qt_generate_deploy_app_script(
-    TARGET Control_de_Acceso
-    OUTPUT_SCRIPT deploy_script
-    NO_UNSUPPORTED_PLATFORM_ERROR
-    # Evita copiar plugins de KDE/Qt ajenos a la app desde el host de build.
-    INCLUDE_PLUGIN_TYPES platforms printsupport
-    INCLUDE_PLUGINS qwayland
-    EXCLUDE_PLUGIN_TYPES egldeviceintegrations generic
-    EXCLUDE_PLUGINS qeglfs-emu-integration
-    NO_TRANSLATIONS
-)
+if(WIN32)
+    qt_generate_deploy_app_script(
+        TARGET Control_de_Acceso
+        OUTPUT_SCRIPT deploy_script
+        NO_UNSUPPORTED_PLATFORM_ERROR
+        NO_TRANSLATIONS
+    )
+elseif(UNIX AND NOT APPLE)
+    qt_generate_deploy_app_script(
+        TARGET Control_de_Acceso
+        OUTPUT_SCRIPT deploy_script
+        NO_UNSUPPORTED_PLATFORM_ERROR
+        # Limita plugins Linux a los que corresponden con la aplicacion.
+        INCLUDE_PLUGIN_TYPES platforms printsupport
+        INCLUDE_PLUGINS qwayland
+        EXCLUDE_PLUGIN_TYPES egldeviceintegrations generic
+        EXCLUDE_PLUGINS qeglfs-emu-integration
+        NO_TRANSLATIONS
+    )
+endif()
 install(SCRIPT ${deploy_script})
+
+if(WIN32)
+    # Qt despliega sus DLL; incluir tambien el runtime del compilador MinGW.
+    get_filename_component(MINGW_BIN_DIR "${CMAKE_CXX_COMPILER}" DIRECTORY)
+    install(FILES
+        "${MINGW_BIN_DIR}/libstdc++-6.dll"
+        "${MINGW_BIN_DIR}/libgcc_s_seh-1.dll"
+        "${MINGW_BIN_DIR}/libwinpthread-1.dll"
+        DESTINATION ${CMAKE_INSTALL_BINDIR}
+    )
+endif()
 
 set(CPACK_PACKAGE_NAME "control-de-acceso")
 set(CPACK_PACKAGE_VENDOR "Control de Acceso")
@@ -111,4 +140,3 @@ elseif(UNIX AND NOT APPLE)
 endif()
 
 include(CPack)
-
