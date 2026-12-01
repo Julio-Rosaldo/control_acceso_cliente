@@ -8,18 +8,24 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
+include(GNUInstallDirs)
+
+# El Qt empaquetado por esta distribución contiene plugins sin RPATH ELF;
+# los binarios de runtime se instalan en el mismo prefijo de despliegue.
+if(UNIX AND NOT APPLE)
+    set(QT_DEPLOY_FORCE_ADJUST_RPATHS OFF)
+    set(CMAKE_INSTALL_RPATH "$ORIGIN/../lib")
+endif()
+
 find_package(Qt6 6.10 REQUIRED COMPONENTS
     Core
     Gui
     Widgets
-    Sql
     PrintSupport
     SerialPort
 )
 
 qt_add_executable(Control_de_Acceso
-    Componentes/basedatos.cpp
-    Componentes/basedatos.h
     Componentes/codigobarras.cpp
     Componentes/codigobarras.h
     Componentes/conexionserie.cpp
@@ -49,8 +55,60 @@ target_link_libraries(Control_de_Acceso PRIVATE
     Qt6::Core
     Qt6::Gui
     Qt6::Widgets
-    Qt6::Sql
     Qt6::PrintSupport
     Qt6::SerialPort
 )
+
+if(UNIX AND NOT APPLE)
+    # El lanzador añade lib/ al loader path para usar el runtime empaquetado.
+    set_target_properties(Control_de_Acceso PROPERTIES OUTPUT_NAME "Control_de_Acceso-real")
+endif()
+
+# Instala el ejecutable y despliega las bibliotecas y plugins de Qt junto a él.
+# La API de Qt requiere compilar e instalar en el mismo sistema destino.
+install(TARGETS Control_de_Acceso
+    BUNDLE DESTINATION .
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+if(UNIX AND NOT APPLE)
+    install(PROGRAMS scripts/control-de-acceso.sh
+        DESTINATION ${CMAKE_INSTALL_BINDIR}
+        RENAME Control_de_Acceso
+    )
+endif()
+
+qt_generate_deploy_app_script(
+    TARGET Control_de_Acceso
+    OUTPUT_SCRIPT deploy_script
+    NO_UNSUPPORTED_PLATFORM_ERROR
+    # Evita copiar plugins de KDE/Qt ajenos a la app desde el host de build.
+    INCLUDE_PLUGIN_TYPES platforms printsupport
+    INCLUDE_PLUGINS qwayland
+    EXCLUDE_PLUGIN_TYPES egldeviceintegrations generic
+    EXCLUDE_PLUGINS qeglfs-emu-integration
+    NO_TRANSLATIONS
+)
+install(SCRIPT ${deploy_script})
+
+set(CPACK_PACKAGE_NAME "control-de-acceso")
+set(CPACK_PACKAGE_VENDOR "Control de Acceso")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Control de acceso con Arduino y lector RFID")
+set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
+set(CPACK_PACKAGE_INSTALL_DIRECTORY "Control de Acceso")
+set(CPACK_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}-${PROJECT_VERSION}-${CMAKE_SYSTEM_NAME}-${CMAKE_SYSTEM_PROCESSOR}")
+
+if(WIN32)
+    # ZIP autocontenido, listo para extraer o para envolver luego en un instalador.
+    set(CPACK_GENERATOR ZIP)
+elseif(UNIX AND NOT APPLE)
+    # DEB para Ubuntu/Kubuntu y TGZ genérico con el mismo árbol autocontenido.
+    set(CPACK_GENERATOR "DEB;TGZ")
+    set(CPACK_PACKAGING_INSTALL_PREFIX "/opt/control-de-acceso")
+    set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Control de Acceso")
+    set(CPACK_DEBIAN_PACKAGE_DEPENDS "libc6, libstdc++6, libgcc-s1, libgl1, libx11-6, libxcb1, libxkbcommon0")
+    set(CPACK_DEBIAN_PACKAGE_SECTION "utils")
+endif()
+
+include(CPack)
 

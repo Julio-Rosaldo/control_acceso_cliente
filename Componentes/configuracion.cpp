@@ -26,19 +26,21 @@ void Configuracion::RestaurarDisposicion(){
 // CONEXION SERIE
 
 QString Configuracion::CargarPuerto(){
-    QString Puerto = Ajustes.value("Conexion/Puerto", "serial").toString();
+    QString Puerto = Ajustes.value("Conexion/Puerto", "").toString();
+    // "serial" era el marcador heredado de primera ejecución, no un puerto
+    // válido en Linux ni un nombre que pueda abrir QSerialPort.
+    if (Puerto == "serial")
+        Puerto.clear();
     return Puerto;
 }
 
 void Configuracion::GuardarPuerto(QString Puerto)
 {
-    if (Puerto == "")
-        return;
-    Ajustes.setValue("Conexion/Puerto", Puerto);
+    Ajustes.setValue("Conexion/Puerto", Puerto.trimmed());
 }
 
 double Configuracion::CargarBaudrate(){
-    return Ajustes.value("Conexion/Baudrate", "1200").toDouble();
+    return Ajustes.value("Conexion/Baudrate", 9600).toDouble();
 }
 
 void Configuracion::GuardarBaudrate(double Baudrate){
@@ -46,7 +48,7 @@ void Configuracion::GuardarBaudrate(double Baudrate){
 }
 
 int Configuracion::CargarCmdInicio(){
-    return Ajustes.value("Conexion/Inicio", 255).toInt();
+    return Ajustes.value("Conexion/Inicio", 0xA1).toInt();
 }
 
 void Configuracion::GuardarCmdInicio(int Comando){
@@ -54,7 +56,7 @@ void Configuracion::GuardarCmdInicio(int Comando){
 }
 
 int Configuracion::CargarCmdImpresion(){
-    return Ajustes.value("Conexion/Imprimir", 255).toInt();
+    return Ajustes.value("Conexion/Imprimir", 0xB2).toInt();
 }
 
 void Configuracion::GuardarCmdImpresion(int Comando){
@@ -62,7 +64,7 @@ void Configuracion::GuardarCmdImpresion(int Comando){
 }
 
 int Configuracion::CargarCmdConfirmacion(){
-    return Ajustes.value("Conexion/Confirmar", 255).toInt();
+    return Ajustes.value("Conexion/Confirmar", 0xC3).toInt();
 }
 
 void Configuracion::GuardarCmdConfirmacion(int Comando){
@@ -75,8 +77,8 @@ void Configuracion::GuardarCmdConfirmacion(int Comando){
 QList<int> Configuracion::CargarTamPag(){
     QList<int> Parametros;
 
-    Parametros.append(Ajustes.value("Pagina/Largo", 255).toInt());
-    Parametros.append(Ajustes.value("Pagina/Ancho", 255).toInt());
+    Parametros.append(Ajustes.value("Pagina/Largo", 150).toInt());
+    Parametros.append(Ajustes.value("Pagina/Ancho", 80).toInt());
 
     return Parametros;
 }
@@ -89,9 +91,10 @@ void Configuracion::GuardarTamPag(QList<int> Parametros){
 QList<int> Configuracion::CargarResPag(){
     QList<int> Parametros;
 
-    Parametros.append(Ajustes.value("Pagina/Resolucion", 255).toInt());
-    Parametros.append(Ajustes.value("Pagina/Titulo", 255).toInt());
-    Parametros.append(Ajustes.value("Pagina/Texto", 255).toInt());
+    Parametros.append(Ajustes.value("Pagina/Resolucion", 400).toInt());
+    const int AnchoTituloPorDefecto = QSysInfo::kernelType() == "winnt" ? 72 : 71;
+    Parametros.append(Ajustes.value("Pagina/Titulo", AnchoTituloPorDefecto).toInt());
+    Parametros.append(Ajustes.value("Pagina/Texto", 71).toInt());
 
     return Parametros;
 }
@@ -105,11 +108,11 @@ void Configuracion::GuardarResPag(QList<int> Parametros){
 QList<int> Configuracion::CargarMargenPag(){
     QList<int> Parametros;
 
-    Parametros.append(Ajustes.value("Pagina/Superior", 255).toInt());
-    Parametros.append(Ajustes.value("Pagina/Inferior", 255).toInt());
-    Parametros.append(Ajustes.value("Pagina/Izquierdo", 255).toInt());
-    Parametros.append(Ajustes.value("Pagina/Derecho", 255).toInt());
-    Parametros.append(Ajustes.value("Pagina/Aplicar", 0).toInt());
+    Parametros.append(Ajustes.value("Pagina/Superior", 4).toInt());
+    Parametros.append(Ajustes.value("Pagina/Inferior", 4).toInt());
+    Parametros.append(Ajustes.value("Pagina/Izquierdo", 4).toInt());
+    Parametros.append(Ajustes.value("Pagina/Derecho", 4).toInt());
+    Parametros.append(Ajustes.value("Pagina/Aplicar", 1).toInt());
 
     return Parametros;
 }

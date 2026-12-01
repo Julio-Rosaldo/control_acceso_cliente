@@ -1,5 +1,6 @@
 #include "formaopciones.h"
 #include <ui_formaopciones.h>
+#include <QLineEdit>
 #include <QPushButton>
 
 FormaOpciones::FormaOpciones(QWidget *parent) :
@@ -76,15 +77,29 @@ void FormaOpciones::CambiarTam(int Ancho, int Alto){
 // Configuracion de puerto serie
 void FormaOpciones::CargarPuertosDisponibles()
 {
+    const QString puertoGuardado = Configuracion::CargarPuerto();
     ui->CbPuertos->clear();
+    ui->CbPuertos->setEditable(true);
+    ui->CbPuertos->lineEdit()->setPlaceholderText("Seleccione o escriba un puerto serie");
     const auto infos = QSerialPortInfo::availablePorts();
     for (const QSerialPortInfo &info : infos)
         ui->CbPuertos->addItem(info.portName());
+
+    if (puertoGuardado.isEmpty())
+    {
+        ui->CbPuertos->setCurrentIndex(-1);
+        ui->CbPuertos->setEditText(QString());
+    }
+    else
+    {
+        ui->CbPuertos->setCurrentText(puertoGuardado);
+    }
 }
 
 void FormaOpciones::CargarPuerto()
 {
-    ui->TxtPuerto->setText(Configuracion::CargarPuerto());
+    const QString puerto = Configuracion::CargarPuerto();
+    ui->TxtPuerto->setText(puerto.isEmpty() ? "Sin configurar" : puerto);
 }
 
 void FormaOpciones::GuardarPuerto()

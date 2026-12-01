@@ -1,6 +1,6 @@
 # Guía para retomar la migración Qt 6 en Linux
 
-Este documento permite continuar el trabajo en una sesión nueva, usando únicamente el contenido del proyecto. La siguiente tarea prevista es compilar y ejecutar la aplicación en una VM Kubuntu 26.04 de 64 bits con Qt 6.10.x.
+Este documento resume la validación en Ubuntu 26.04 de 64 bits con Qt 6.10.2 y los pasos aún pendientes con hardware real.
 
 ## Objetivo y alcance
 
@@ -19,16 +19,19 @@ El contexto operativo y el comportamiento original están descritos en [BASELINE
 - El proyecto completo compiló en Windows con Qt 6.12.1 mediante LLVM MinGW 17.0.6 y MinGW GCC 15.1.
 - El kit GCC de Windows necesitó anteponer `C:\Qt\Tools\mingw1510_64\bin` al `PATH` del proceso porque `cc1plus.exe` no encontraba una DLL de runtime. Esto es específico del entorno Windows y no implica un fallo del proyecto en Linux.
 - La recepción serie Qt es asíncrona. Procesa los bytes del búfer uno por uno, usa los estados `Inactiva`/`EsperandoConfirmacion` y timeout de 2500 ms; no ejecuta un bucle de espera ni imprime hasta completar `B2`/`C3`.
-- No se ha compilado ni ejecutado todavía en Linux. Tampoco están validados en hardware la impresión, el puerto serie, SQLite ni los sensores.
+- En Ubuntu 26.04 con Qt 6.10.2 la configuración CMake, compilación, arranque de UI, navegación, recursos y cierre ya se validaron. La máquina de estados se probó con PTY; impresión y hardware físico siguen pendientes.
+- Los defaults para instalaciones nuevas ya corresponden al firmware: 9600 baudios, comandos `A1`/`B2`/`C3` y parámetros de papel equivalentes a Restaurar.
+- El selector de puerto permite escribir una ruta manual, incluidos `/dev/pts/N`; `QSerialPort::open()` valida si puede abrirse.
+- SQLite es un flujo legacy desconectado: `Componentes/basedatos.*` se conserva, pero no forma parte del ejecutable ni requiere Qt SQL/plugin SQLite.
 
 ## Archivos principales
 
-- `CMakeLists.txt`: construcción Qt 6; incluye Core, Gui, Widgets, Sql, PrintSupport y SerialPort.
+- `CMakeLists.txt`: construcción Qt 6; incluye Core, Gui, Widgets, PrintSupport y SerialPort.
 - `main.cpp`, `formaprincipal.*`, `MenuPrincipal/`: entrada y UI Qt.
 - `Componentes/conexionserie.*`: protocolo asíncrono serie y reconexión.
 - `Componentes/ticket.*`: composición del ticket mediante `QPrinter`/`QPainter`.
 - `Componentes/configuracion.*`: preferencias persistidas en `QSettings`.
-- `Componentes/basedatos.*`: SQLite; el código existe, pero su conexión está comentada en `main.cpp` y las llamadas de UI relacionadas están deshabilitadas.
+- `Componentes/basedatos.*`: código SQLite legacy preservado, fuera del build y sin llamadas activas.
 - `Recursos.qrc` y `Recursos/`: recursos embebidos requeridos por la UI.
 - `Control_de_Acceso_MCU/Control_de_Acceso_MCU.ino`: firmware Arduino.
 
@@ -36,22 +39,22 @@ Los headers `.ui_*.h`, `Makefile`, `.o`, ejecutables y otros archivos generados 
 
 ## Plataforma y dependencias Linux
 
-El índice oficial de paquetes de Ubuntu Resolute (26.04 LTS) publica Qt 6.10.2, incluyendo `qt6-base-dev`, `qt6-serialport-dev` y el plugin SQLite `libqt6sql6-sqlite`: [qt6-base-dev](https://packages.ubuntu.com/resolute/qt6-base-dev), [qt6-serialport-dev](https://packages.ubuntu.com/resolute/qt6-serialport-dev), [libqt6sql6-sqlite](https://packages.ubuntu.com/resolute/libqt6sql6-sqlite).
+El índice oficial de paquetes de Ubuntu Resolute (26.04 LTS) publica Qt 6.10.2, incluyendo `qt6-base-dev` y `qt6-serialport-dev`: [qt6-base-dev](https://packages.ubuntu.com/resolute/qt6-base-dev), [qt6-serialport-dev](https://packages.ubuntu.com/resolute/qt6-serialport-dev).
 
 En la VM, instalar herramientas y módulos de desarrollo:
 
 ```sh
 sudo apt update
-sudo apt install build-essential cmake ninja-build qt6-base-dev qt6-serialport-dev libqt6sql6-sqlite
+sudo apt install build-essential cmake ninja-build qt6-base-dev qt6-serialport-dev
 ```
 
-`qt6-base-dev` contiene los módulos base utilizados aquí, incluidos Widgets, SQL y PrintSupport; `qt6-serialport-dev` aporta SerialPort. No instalar paquetes Qt 5 para resolver dependencias de esta aplicación.
+`qt6-base-dev` contiene los módulos base utilizados aquí, incluidos Widgets y PrintSupport; `qt6-serialport-dev` aporta SerialPort. No instalar paquetes Qt 5 para resolver dependencias de esta aplicación.
 
 Registrar las versiones efectivamente instaladas antes de compilar:
 
 ```sh
 cmake --version
-apt-cache policy qt6-base-dev qt6-serialport-dev libqt6sql6-sqlite
+apt-cache policy qt6-base-dev qt6-serialport-dev
 ```
 
 El paquete es de la sección `universe`; si APT no lo encuentra, comprobar que el repositorio Universe esté habilitado.
@@ -77,9 +80,9 @@ Si CMake falla, guardar la salida completa y corregir primero errores de configu
 
 La aplicación persiste preferencias con `QSettings` bajo la organización `Julio Rosaldo` y la aplicación `Control Acceso`. Las preferencias de Windows no migran automáticamente a la VM.
 
-Hay un riesgo conocido en primera ejecución: los valores por defecto del código no corresponden al firmware. El baudrate Qt por defecto es 1200 (firmware: 9600), los comandos por defecto son `255` (esperados: `A1`, `B2`, `C3`) y varios parámetros del papel empiezan en `255`. En Opciones, restaurar/guardar los comandos y configurar explícitamente baudrate `9600`, puerto disponible y tamaño/resolución/márgenes de papel. No suponer que los defaults actuales son configuración operativa. Corregir esos defaults y añadir migración/configuración inicial es trabajo pendiente, separado de la primera prueba Linux.
+Los defaults para una instalación nueva ya están alineados con el firmware: 9600 baudios, comandos `A1`/`B2`/`C3` y disposición de papel equivalente a Restaurar. Aún hay que seleccionar y guardar el puerto real. Si se conservaron valores antiguos en `QSettings`, restaurar los comandos/disposición o introducir los valores correctos; las preferencias existentes no se sobrescriben automáticamente.
 
-La UI puede mostrar que no cargó la base de datos, pero actualmente `main.cpp` construye la ventana con `FormaPrincipal(true)` y la llamada a `BaseDatos::Conectar()` está comentada. El flujo RFID activo está en el firmware; SQLite no participa en la autorización de tarjetas actual. `BaseDatos::Conectar()` guarda el archivo bajo `~/AppData/database.sqlite`, ruta de estilo Windows que es válida como carpeta en Linux pero no sigue el estándar XDG. No reactivar ni rediseñar esa base como parte de la simple verificación de compilación.
+El flujo RFID activo está en el firmware; SQLite no participa en la autorización actual. El código `Componentes/basedatos.*` se conserva como referencia, pero no se compila ni enlaza en la aplicación y el target no requiere Qt SQL.
 
 ## Lista de verificación Linux
 
@@ -87,11 +90,10 @@ La UI puede mostrar que no cargó la base de datos, pero actualmente `main.cpp` 
 2. Arranque de la ventana en X11/Wayland, navegación por las vistas y cierre.
 3. Recursos gráficos, texto en español, iconos y licencia cargan correctamente.
 4. Registrar warnings/runtime plugins. No declarar impresión verificada solo porque se creó `QPrinter`.
-5. Confirmar que el plugin QSQLITE esté presente con `libqt6sql6-sqlite` si posteriormente se vuelve a activar el código SQL.
-6. Probar la máquina de estados serie primero sin hardware con un par PTY/emulador serie, verificando `B2` fragmentado, `C3` tardío, byte inesperado, timeout y desconexión. No ejecutar una prueba que abra la pluma real sin control del sitio.
-7. Luego, si se dispone del Arduino, habilitar USB passthrough en VirtualBox. El dispositivo USB se entrega al invitado y deja de estar disponible en Windows mientras está conectado a la VM; ver [soporte USB en VirtualBox](https://download.virtualbox.org/virtualbox/7.2.22/UserManual.pdf).
-8. Revisar permisos serie en el invitado (`/dev/ttyACM*` o `/dev/ttyUSB*`, grupo `dialout` en Ubuntu). No ejecutar la aplicación como root como workaround.
-9. La prueba final de la pluma, papel y ticket debe hacerse en el hardware físico y validar también el driver/sistema de impresión de Kubuntu.
+5. Probar la máquina de estados serie con un par PTY/emulador: la ruta `/dev/pts/N` se puede escribir en el selector editable. Verificar `B2`, `C3` en eventos separados, byte inesperado, timeout y desconexión. No ejecutar una prueba que abra la pluma real sin control del sitio.
+6. Luego, si se dispone del Arduino, habilitar USB passthrough en VirtualBox. El dispositivo USB se entrega al invitado y deja de estar disponible en Windows mientras está conectado a la VM; ver [soporte USB en VirtualBox](https://download.virtualbox.org/virtualbox/7.2.22/UserManual.pdf).
+7. Revisar permisos serie en el invitado (`/dev/ttyACM*` o `/dev/ttyUSB*`, grupo `dialout` en Ubuntu). No ejecutar la aplicación como root como workaround.
+8. La prueba final de la pluma, papel y ticket debe hacerse en el hardware físico y validar también el driver/sistema de impresión de Ubuntu 26.04/KDE.
 
 ## Protocolo y criterios de no regresión
 
@@ -101,4 +103,4 @@ La prueba de serie debe confirmar que bytes recibidos en distintos eventos `read
 
 ## Qué pedir/registrar al continuar
 
-Al continuar en otra sesión, indicar que se lea primero esta guía, [BASELINE_OPERATIVA.md](./BASELINE_OPERATIVA.md) y [ESTADO_MIGRACION_QT6.md](./ESTADO_MIGRACION_QT6.md). Después solicitar la compilación limpia dentro de la VM, los errores completos si los hay, la versión reportada por APT, el resultado del primer arranque y qué pruebas se hicieron realmente. Mantener separada la evidencia de compilación, UI, impresión, protocolo serie y operación física.
+Al continuar en otra sesión, indicar que se lea primero esta guía, [BASELINE_OPERATIVA.md](./BASELINE_OPERATIVA.md) y [ESTADO_MIGRACION_QT6.md](./ESTADO_MIGRACION_QT6.md). La siguiente validación requiere el Arduino conectado, permisos serie del usuario, impresora/driver configurados y pruebas físicas controladas. Mantener separada la evidencia de compilación, UI, impresión, protocolo serie y operación física.

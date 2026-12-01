@@ -24,38 +24,23 @@ bool ConexionSerie::Abrir(){
         Serial.close();
     }
 
-    QString puerto = Configuracion::CargarPuerto();
-    const auto infos = QSerialPortInfo::availablePorts();
-    bool presente = false;
+    const QString puerto = Configuracion::CargarPuerto();
+    if (puerto.isEmpty())
+        return false;
 
-    for (const QSerialPortInfo info : infos)
+    Serial.setPortName(puerto);
+    Serial.setBaudRate(Configuracion::CargarBaudrate());
+    Serial.clearError();
+    if (!Serial.open(QIODevice::ReadWrite))
     {
-        if (puerto == info.portName()){
-            presente = true;
-            break;
-        }
-    }
-
-    if (!presente)
-        return presente;
-
-    try
-    {
-        Serial.setPortName(puerto);
-        Serial.setBaudRate(Configuracion::CargarBaudrate());
-        if (!Serial.open(QIODevice::ReadWrite))
-            return false;
-
-        BufferEntrada.clear();
-        Estado = EstadoTransaccion::Inactiva;
-        Serial.clear(QSerialPort::AllDirections);
-        return true;
-    }
-    catch (std::exception &e)
-    {
-        qDebug()<< &e;
+        qWarning() << "No se pudo abrir el puerto serie" << puerto << ":" << Serial.errorString();
         return false;
     }
+
+    BufferEntrada.clear();
+    Estado = EstadoTransaccion::Inactiva;
+    Serial.clear(QSerialPort::AllDirections);
+    return true;
 }
 
 

@@ -8,8 +8,9 @@ La línea base describe lo que hace el código, no garantiza que coincida con el
 
 ## Objetivo de plataforma
 
-- Qt 6.10.2 como versión objetivo inicial para Kubuntu 26.04 LTS.
-- Mantener Windows y Linux como plataformas objetivo para la aplicación Qt; definir la versión de Windows y la arquitectura de compilación en la matriz de despliegue.
+- Matriz de distribución definida: Ubuntu 26.04.1 LTS x86_64 con KDE Plasma 6.6.7, igual a este host, y Windows 11 x64.
+- Qt 6.10.2 es la versión fijada para los dos destinos; en Windows usar el kit x64 MSVC 2022 para mantener una toolchain oficial y generar el ZIP en un host Windows nativo.
+- CMake ahora prepara paquetes Linux `.deb`/`.tar.gz` y Windows `.zip`, incluyendo el runtime y plugins de Qt detectados. Los paquetes requieren probarse en equipos destino limpios; cada plataforma se compila en su propio sistema.
 - La versión heredada se generó con Qt 5.14.2; usarla solo como referencia histórica.
 - El firmware Arduino no depende de Qt. Se mantiene como controlador del hardware y se actualiza en coordinación con el protocolo de la PC.
 
@@ -17,13 +18,13 @@ La línea base describe lo que hace el código, no garantiza que coincida con el
 
 | Componente | Responsabilidad observada |
 |---|---|
-| Aplicación Qt | UI, conexión serie, impresión de tickets, opciones, administración SQLite prevista en componentes presentes. |
+| Aplicación Qt | UI, conexión serie, impresión de tickets y opciones. El código SQLite permanece como legacy fuera del ejecutable. |
 | Arduino | RFID MFRC522, botón, sensor de papel, detector de bobina, buzzer y activación de pluma. |
 | Impresora térmica | Recibe el ticket desde la PC mediante el sistema de impresión nativo. |
 
 ## Protocolo serie actual
 
-Configuración del firmware: 9600 baudios, timeout de lectura serie 2000 ms. El código heredado de Qt usa 1200 como valor por defecto si no hay configuración guardada; por tanto, la conexión no es fiable hasta que se configura explícitamente a 9600.
+Configuración del firmware: 9600 baudios, timeout de lectura serie 2000 ms. El valor por defecto de una instalación nueva de Qt ahora es 9600. Las preferencias guardadas con versiones anteriores se conservan y pueden requerir corrección manual.
 
 | Byte | Nombre | Dirección y efecto |
 |---|---|---|
@@ -33,7 +34,7 @@ Configuración del firmware: 9600 baudios, timeout de lectura serie 2000 ms. El 
 
 La secuencia de cliente es: botón → Arduino envía `B2` → Qt responde `B2` → Arduino envía `C3` → Qt responde `C3` e inicia impresión → Arduino espera la señal del sensor de papel y su retiro → Arduino acciona la pluma.
 
-El protocolo es binario y de un byte por comando. No tiene delimitador, número de secuencia, checksum ni mensaje explícito de error. La aplicación asume que `C3` está disponible al leer la respuesta; debe probarse con respuestas fragmentadas o tardías. Qt también limpia buffers antes de contestar, lo cual puede descartar bytes pendientes. Ambos extremos tienen lecturas bloqueantes con timeout de aproximadamente 2 s.
+El protocolo es binario y de un byte por comando. No tiene delimitador, número de secuencia, checksum ni mensaje explícito de error. Qt consume el búfer byte por byte y mantiene la transacción abierta mientras espera `C3`; el timeout del lado Qt es 2500 ms. La recepción de bytes en eventos separados se validó con un PTY. El firmware mantiene sus lecturas bloqueantes con timeout de aproximadamente 2 s.
 
 ## Flujos de operación observados
 
@@ -84,11 +85,12 @@ Estos valores son los del fuente. Confirmar su intención con los tiempos reales
 
 ## Hallazgos que condicionan el siguiente paso
 
-1. Los valores por defecto Qt no corresponden al firmware: baudrate Qt `1200` vs MCU `9600`; comandos Qt `255` vs `A1/B2/C3`. `RestaurarComandos()` guarda los bytes correctos, pero no se observa una llamada obligatoria al inicio.
-2. La lectura Qt del segundo byte de respuesta puede acceder a una posición inexistente si los bytes llegan en momentos separados; no debe tratarse `readyRead` como un mensaje completo.
+1. Las instalaciones nuevas usan valores por defecto alineados con firmware: 9600 baudios, comandos `A1/B2/C3` y parámetros de papel equivalentes a Restaurar. Las preferencias antiguas guardadas no se sobrescriben.
+2. El selector de puerto acepta nombres enumerados por Qt y rutas manuales para emuladores PTY. La apertura comprueba el resultado del sistema y reporta el error.
 3. Arduino bloquea el ciclo mientras espera respuestas y sensores, y el timeout de papel no termina el ciclo. Comportamiento de seguridad ante cable desconectado o sensor averiado requiere validación física antes de cambiarlo.
-4. `BaseDatos::Conectar()` está comentado en el punto de entrada, y la validación de tarjeta en la UI Qt también está comentada. La base de datos no participa en el flujo RFID activo descrito arriba.
-5. El proyecto Qt incluye fuentes presentes en el árbol que no están declaradas en el `.pro`; primero habrá que reconciliar el conjunto real de fuentes para obtener una compilación limpia.
+4. `BaseDatos::Conectar()` está comentado en el punto de entrada, y la validación de tarjeta en la UI Qt también está comentada. La base de datos no participa en el flujo RFID activo; el código SQLite legacy se conserva fuera del target de aplicación.
+5. La compilación y ejecución de Linux se comprobaron con Qt 6.10.2. Impresión nativa y hardware real siguen pendientes de validación.
+6. El flujo de empaquetado CMake/CPack genera `.deb` y `.tar.gz` en Linux. Windows tiene configurado el paquete `.zip`, pero debe compilarse y empaquetarse en un host Windows para que la etapa de despliegue ejecute `windeployqt`.
 
 ## Verificaciones pendientes en sitio
 
@@ -98,7 +100,10 @@ Estos valores son los del fuente. Confirmar su intención con los tiempos reales
 - Marca/modelo de impresora, interfaz (USB/serie/red), ancho de papel, DPI, márgenes, driver instalado y configuración de corte.
 - Puerto serie real y comportamiento al abrirlo (incluido posible reset del Arduino), baudrate y formato de trama (bits/paridad/stop/flujo).
 - Qué debe ocurrir operacionalmente ante atasco, falta de papel prolongada, pérdida de comunicación, reinicio de PC o Arduino y doble pulsación.
-- Versión y arquitectura de Windows objetivo para construir y distribuir Qt 6 en ambos sistemas.
+- Prueba de cada paquete en una máquina/VM limpia sin Qt; revisar dependencias del escritorio, impresión, puerto serie y permisos de usuario.
+- Definir instalador Windows (MSI/Inno Setup), firma de binarios y canal de actualización si se requieren para la distribución final.
+
+Las instrucciones y comandos para generar y validar los paquetes están en [DISTRIBUCION.md](./DISTRIBUCION.md).
 
 ## Referencias al código heredado
 

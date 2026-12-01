@@ -1,4 +1,4 @@
-QT       += core gui sql
+QT       += core gui
 
 # Bibliotecas de impresion y conexion serie
 QT += printsupport
@@ -20,7 +20,6 @@ DEFINES += QT_DEPRECATED_WARNINGS
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    Componentes/basedatos.cpp \
     Componentes/codigobarras.cpp \
     Componentes/conexionserie.cpp \
     Componentes/configuracion.cpp \
@@ -31,7 +30,6 @@ SOURCES += \
     main.cpp
 
 HEADERS += \
-    Componentes/basedatos.h \
     Componentes/codigobarras.h \
     Componentes/conexionserie.h \
     Componentes/configuracion.h \

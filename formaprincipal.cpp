@@ -1,6 +1,7 @@
 #include "formaprincipal.h"
 #include <ui_formaprincipal.h>
 #include <QPushButton>
+#include <QToolBar>
 
 // Codigos de colores HTML https://htmlcolorcodes.com/es/nombres-de-los-colores/
 
@@ -85,6 +86,24 @@ void FormaPrincipal::PrepararMenuContextual(){
     connect(accion_Salir, SIGNAL(triggered()), this, SLOT(SalirForma()));
     contextMenu->addAction(accion_Salir);
 
+    // Mantener visibles las opciones de navegación; el menú contextual queda
+    // disponible como acceso alternativo.
+    QToolBar *barraNavegacion = addToolBar(tr("Navegación"));
+    barraNavegacion->setObjectName(QStringLiteral("barraNavegacion"));
+    barraNavegacion->setMovable(false);
+    barraNavegacion->setFloatable(false);
+    barraNavegacion->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    barraNavegacion->addAction(accion_Inicio);
+    barraNavegacion->addAction(accion_Opciones);
+    barraNavegacion->addAction(accion_Acerca);
+    barraNavegacion->addSeparator();
+    barraNavegacion->addAction(accion_Salir);
+
+    accion_Inicio->setToolTip(tr("Mostrar la pantalla de inicio"));
+    accion_Opciones->setToolTip(tr("Configurar puerto, comandos y papel"));
+    accion_Acerca->setToolTip(tr("Información y licencia"));
+    accion_Salir->setToolTip(tr("Cerrar la aplicación"));
+
     contextMenu->setStatusTip("Hola");
 }
 
@@ -104,21 +123,8 @@ void FormaPrincipal::resizeEvent(QResizeEvent*)
 
 void FormaPrincipal::closeEvent(QCloseEvent *event)
 {
+    PuertoSerie.Cerar();
     event->accept();
-    return;
-
-    QMessageBox Pregunta(QMessageBox::Question, "Cerrar aplicación", "¿Esta seguro de que desea cerrar la aplicación?",
-                       QMessageBox::Yes | QMessageBox::No, this);
-    Pregunta.button(QMessageBox::Yes)->setText("Si");
-    Pregunta.button(QMessageBox::No)->setText("No");
-    //Pregunta.setWindowIcon(QIcon(":/Recursos/access_control.png"));
-
-    if (Pregunta.exec() == QMessageBox::Yes){
-        PuertoSerie.Cerar();
-        event->accept();
-    } else {
-        event->ignore();
-    }
 }
 
 
@@ -175,6 +181,12 @@ void FormaPrincipal::ActivarImpresion(){
 void FormaPrincipal::ComprobarConexion(){
     if (PuertoSerie.ComprobarConexion() == true)
         return;
+
+    if (PuertoSerie.NombrePuerto().isEmpty())
+    {
+        EtiquetaEstado->setText(" Sin puerto configurado; abre Opciones para elegirlo");
+        return;
+    }
 
     EtiquetaEstado->setText(" Conectándose a " + PuertoSerie.NombrePuerto() + " (" + QString::number(PuertoSerie.Baudrate()) + ")");
     QTimer::singleShot(2000, this, SLOT(IniciarConexion()));
