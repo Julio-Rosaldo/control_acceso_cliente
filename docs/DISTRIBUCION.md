@@ -11,33 +11,77 @@ El ZIP disponible se construyó con el kit Qt 6.12.1 MinGW 64-bit instalado en e
 
 Qt y los plugins detectados se despliegan con `qt_generate_deploy_app_script()`. En Linux, el lanzador `bin/Control_de_Acceso` añade el directorio `lib/` al loader path y ejecuta el binario real; conserva junto al paquete Qt, SerialPort, PrintSupport y el plugin de plataforma. Las imágenes de la interfaz ya están compiladas en los recursos de la aplicación. SQLite no se distribuye porque no forma parte del target activo.
 
-El paquete no reemplaza el sistema operativo. Aún depende de componentes base del destino (glibc, servidor gráfico, bibliotecas X11/XCB/OpenGL y, para imprimir, el servicio y driver configurados). El `.deb` declara dependencias de ejecución base. El `.tar.gz` sirve para probar la carpeta desplegada, pero no instala dependencias del sistema.
+El paquete no reemplaza el sistema operativo. Aún depende de componentes base del destino (glibc, servidor gráfico y bibliotecas X11/XCB/OpenGL). El `.deb` declara dependencias de ejecución base e instala CUPS para habilitar la impresión; agregar una impresora y su driver sigue siendo una configuración del destino. El `.tar.gz` sirve para probar la carpeta desplegada, pero no instala dependencias del sistema: CUPS debe estar instalado y configurado aparte.
 
 ## Linux
 
-Construir en Ubuntu 26.04.1 LTS x86_64 con KDE Plasma, Qt 6.10.2, CMake, Ninja y los paquetes de desarrollo Qt Core, Gui, Widgets, PrintSupport y SerialPort. Este es el mismo sistema objetivo que el host de desarrollo:
+### Entorno de compilación
+
+Generar los paquetes en Ubuntu/Kubuntu 26.04 LTS x86_64, igual que el destino previsto, con Qt 6.10 o posterior. El proyecto requiere Qt Core, Gui, Widgets, PrintSupport y SerialPort; en Ubuntu, `qt6-base-dev` aporta los módulos base y `qt6-serialport-dev` aporta SerialPort. CMake usa Ninja y el compilador C++ disponible en el sistema.
 
 Nota del entorno: la VM utilizada para la migración es Kubuntu 26.04 LTS, confirmado por el usuario. VirtualBox conserva para ella la etiqueta de tipo de invitado "Ubuntu 25.04"; ese metadato está desactualizado y no describe la versión instalada.
 
+Instalar las herramientas y módulos de desarrollo (requiere conexión a Internet):
+
 ```sh
+sudo apt update
+sudo apt install build-essential cmake ninja-build qt6-base-dev qt6-serialport-dev
+```
+
+`libcups2-dev` es opcional para compilar esta aplicación. Si falta, CMake puede mostrar `Could NOT find Cups`; es una detección de los archivos de desarrollo y no impide compilar ni empaquetar. El paquete `.deb` declara `cups` como dependencia de ejecución. El `.tar.gz` no instala dependencias del sistema.
+
+### Compilar y crear los paquetes
+
+Desde la raíz del repositorio, usar una carpeta de compilación limpia. Eliminar únicamente la carpeta de build anterior; conservar `dist/`, que contiene los paquetes de distribución:
+
+```sh
+rm -rf build/linux-release
 cmake -S . -B build/linux-release -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_INSTALL_PREFIX=/opt/control-de-acceso
 cmake --build build/linux-release --parallel
-cpack --config build/linux-release/CPackConfig.cmake -B build/linux-release -G DEB
-cpack --config build/linux-release/CPackConfig.cmake -B build/linux-release -G TGZ
+cpack --config build/linux-release/CPackConfig.cmake -B dist/linux -G DEB
+cpack --config build/linux-release/CPackConfig.cmake -B dist/linux -G TGZ
 ```
 
-Los paquetes se crean en `build/linux-release/`. Instalar el `.deb` en una VM o equipo de prueba sin Qt:
+Los archivos resultantes están en `dist/linux/`:
+
+- `control-de-acceso-1.0.0-Linux-x86_64.deb`: paquete Debian instalable; declara CUPS y las bibliotecas base como dependencias.
+- `control-de-acceso-1.0.0-Linux-x86_64.tar.gz`: árbol desplegado de la aplicación y Qt. No instala dependencias del sistema y requiere CUPS ya instalado para imprimir.
+
+El paquete se puede revisar antes de distribuirlo:
 
 ```sh
-sudo apt install ./control-de-acceso-1.0.0-Linux-x86_64.deb
+dpkg-deb --info dist/linux/control-de-acceso-1.0.0-Linux-x86_64.deb
+dpkg-deb --contents dist/linux/control-de-acceso-1.0.0-Linux-x86_64.deb
+tar -tzf dist/linux/control-de-acceso-1.0.0-Linux-x86_64.tar.gz | head
+```
+
+Para probar el `.deb` en Ubuntu/Kubuntu, instalarlo en una VM o equipo de prueba sin Qt. APT resolverá la dependencia CUPS:
+
+```sh
+sudo apt install ./dist/linux/control-de-acceso-1.0.0-Linux-x86_64.deb
 /opt/control-de-acceso/bin/Control_de_Acceso
 ```
 
-Los paquetes generados en la VM Linux no están incluidos en el checkout que llegó a Windows. Regenerar `.deb` y `.tar.gz` con estos comandos antes de la entrega final y conservar junto a ellos la salida de `dpkg-deb --info` y una prueba de instalación en un entorno limpio.
+Para probar el `.tar.gz` sin instalarlo, extraerlo y lanzar la app desde el directorio raíz del paquete:
 
-Para probar solo el `.tar.gz`, extraerlo y ejecutar `opt/control-de-acceso/bin/Control_de_Acceso` dentro de la carpeta extraída. Para actualizarlo, reemplazar la carpeta completa por la del nuevo paquete.
+```sh
+mkdir -p /tmp/control-de-acceso-prueba
+tar -xzf dist/linux/control-de-acceso-1.0.0-Linux-x86_64.tar.gz -C /tmp/control-de-acceso-prueba
+/tmp/control-de-acceso-prueba/control-de-acceso-1.0.0-Linux-x86_64/opt/control-de-acceso/bin/Control_de_Acceso
+```
+
+En cualquiera de las pruebas, ejecutar desde una sesión gráfica Linux. Revisar que abra la ventana, navegar Inicio/Opciones/Acerca de y cerrar la aplicación. Para validar impresión, configurar una impresora y su driver en CUPS; incluir CUPS en el `.deb` no incorpora una impresora física ni su driver específico.
+
+Antes de entregar, conservar el `.deb`, el `.tar.gz` y la salida de `dpkg-deb --info`. El `.gitignore` permite agregar estos dos tipos de paquete en `dist/linux/`; `dist/linux/_CPack_Packages/` se mantiene ignorado porque es área temporal de CPack. Verificarlo con:
+
+```sh
+git check-ignore -v dist/linux/control-de-acceso-1.0.0-Linux-x86_64.deb dist/linux/control-de-acceso-1.0.0-Linux-x86_64.tar.gz
+git status --short
+```
+
+`git check-ignore` no debe listar los paquetes; `git status` debe mostrarlos como archivos nuevos (`??`) si aún no están versionados. No hace falta agregarlos al índice automáticamente.
 
 El nombre `x86_64` refleja el host de compilación; ARM requiere otra compilación nativa/cross-build probado. No construir en una distribución más nueva que el destino mínimo, porque el paquete podría requerir una glibc posterior.
 

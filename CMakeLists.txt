@@ -135,7 +135,8 @@ elseif(UNIX AND NOT APPLE)
     set(CPACK_GENERATOR "DEB;TGZ")
     set(CPACK_PACKAGING_INSTALL_PREFIX "/opt/control-de-acceso")
     set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Control de Acceso")
-    set(CPACK_DEBIAN_PACKAGE_DEPENDS "libc6, libstdc++6, libgcc-s1, libgl1, libx11-6, libxcb1, libxkbcommon0")
+    # Qt imprime en Linux mediante CUPS; instalar el servicio en destinos limpios.
+    set(CPACK_DEBIAN_PACKAGE_DEPENDS "libc6, libstdc++6, libgcc-s1, libgl1, libx11-6, libxcb1, libxkbcommon0, cups")
     set(CPACK_DEBIAN_PACKAGE_SECTION "utils")
 endif()
 
