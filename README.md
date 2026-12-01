@@ -48,10 +48,29 @@ El protocolo actual usa 9600 baudios y un byte por comando. Qt mantiene una tran
 | `Componentes/configuracion.*` | Preferencias con `QSettings`. |
 | `Recursos.qrc`, `Recursos/` | Imágenes, iconos y licencia integrados en la aplicación. |
 | `Control_de_Acceso_MCU/Control_de_Acceso_MCU.ino` | Firmware Arduino contraparte. |
+| `Programador_RFID/`, `Control_de_Salida_MCU/` | Sketches auxiliares para preparar tarjetas y para una variante de control de salida. |
+| `Esquemas Electronica/`, `Conexiones.jpg` | Proyectos Fritzing y fotografía anotada del montaje electrónico. |
 | `scripts/` y `windows/` | Lanzador Linux y recursos de Windows para compilación. |
 | `docs/` | Línea base operativa, estado de migración, distribución y procedimientos de compilación. |
 
 Los archivos generados de Qt y CMake deben permanecer en `build/`; los paquetes finales se generan en `dist/`.
+
+## Recursos de hardware y sketches auxiliares
+
+Estos archivos complementan el firmware principal, pero no forman parte de la compilación de la aplicación Qt:
+
+| Recurso | Descripción y alcance |
+|---|---|
+| [Conexiones.jpg](./Conexiones.jpg) | Fotografía anotada de un montaje con Arduino Nano, lector RFID, buzzer, conexiones para botón, sensor y bobina, optoacoplador/relé y terminales de alimentación. Sirve como referencia visual del prototipo; no confirma que el cableado instalado hoy sea idéntico ni especifica por completo tensiones, polaridades o aislamiento. |
+| [Control de Acceso.fzz](<./Esquemas Electronica/Control de Acceso.fzz>) | Proyecto Fritzing del montaje/control de acceso. |
+| [Diagrama RC522.fzz](<./Esquemas Electronica/Diagrama RC522.fzz>) | Proyecto Fritzing dedicado a la conexión del lector RC522. |
+| [Optoacoplador.fzz](<./Esquemas Electronica/Optoacoplador.fzz>) | Proyecto Fritzing de un circuito con optoacoplador; verificar componentes, función y valores antes de reproducirlo. |
+| [RFID-RC522-v2.fzpz](<./Esquemas Electronica/RFID-RC522-v2.fzpz>) | Paquete de parte para incorporar el modelo RC522 a Fritzing. |
+| [Programador_RFID.ino](./Programador_RFID/Programador_RFID.ino) | Sketch independiente para tarjetas MIFARE Classic. Lee el sector 1, escribe la credencial en el bloque 4, actualiza la llave del bloque trailer 7 y verifica la escritura por puerto serie. Las escrituras sobrescriben datos y la llave del sector; usar únicamente tarjetas de prueba autorizadas y confirmar el contenido antes de ejecutar. |
+| [Control_de_Salida_MCU.ino](./Control_de_Salida_MCU/Control_de_Salida_MCU.ino) | Variante de firmware para salida. Conserva el intercambio `A1/B2/C3`, pero no define el sensor de papel y usa una espera fija de 4 segundos antes de abrir la pluma del cliente. No es el firmware principal descrito en la sección de arquitectura. |
+| [Qt Icons.png](./Qt%20Icons.png) | Captura de una herramienta de referencia de iconos estándar de Qt; no es un recurso usado directamente por la aplicación ni un esquema Arduino. |
+
+Los proyectos `.fzz` son archivos editables de Fritzing; el `.fzpz` es una parte empaquetada de esa herramienta. Los esquemas y la fotografía son material de diseño/referencia, no una certificación eléctrica ni un as-built. La [línea base operativa](docs/BASELINE_OPERATIVA.md) registra señales y puntos que aún requieren confirmación en sitio. Antes de energizar o conectar la pluma, contrastar cada esquema con el circuito real y verificar alimentación, niveles lógicos, polaridad, aislamiento y etapa de potencia.
 
 ## Requisitos
 
