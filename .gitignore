@@ -1,7 +1,18 @@
 ﻿# Build outputs
 /build/
-/dist/
 /cmake-build-*/
+
+# Keep only distributable packages in version control; ignore CPack staging files.
+/dist/*
+!/dist/windows/
+/dist/windows/*
+!/dist/windows/*.zip
+/dist/windows/_CPack_Packages/
+!/dist/linux/
+/dist/linux/*
+!/dist/linux/*.deb
+!/dist/linux/*.tar.gz
+/dist/linux/_CPack_Packages/
 
 # Local IDE/qmake files
 *.pro.user*
